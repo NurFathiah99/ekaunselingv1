@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Kaunselor = akaun yang UID-nya ada dalam koleksi "kaunselor" (ditambah melalui console sahaja)
+    function isKaunselor() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/kaunselor/$(request.auth.uid));
+    }
+    function teks(v, max) { return v is string && v.size() <= max; }
+
+    match /kaunselor/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // Umum boleh lihat slot yang penuh. Tiada maklumat peribadi di sini.
+    match /slots/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['tarikh', 'jam'])
+        && request.resource.data.tarikh is string
+        && request.resource.data.tarikh.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.jam in ['08', '09', '10', '11', '12', '14', '15', '16']
+        && id == request.resource.data.tarikh + '_' + request.resource.data.jam
+        && existsAfter(/databases/$(database)/documents/tempahan/$(id));
+      allow update: if false;
+      allow delete: if isKaunselor();
+    }
+
+    // Umum hanya boleh MENCIPTA tempahan. Hanya kaunselor boleh membaca.
+    match /tempahan/{id} {
+      allow read, delete: if isKaunselor();
+      allow create: if sah(request.resource.data)
+        && id == request.resource.data.tarikh + '_' + request.resource.data.jam
+        && existsAfter(/databases/$(database)/documents/slots/$(id));
+      allow update: if isKaunselor()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['baharu', 'disahkan', 'selesai'];
+    }
+
+    function sah(d) {
+      return d.keys().hasOnly(['ref', 'nama', 'tingkatan', 'kelas', 'sokongan', 'sokonganNota', 'topik', 'nota', 'mod', 'tarikh', 'jam', 'emel', 'tel', 'setuju', 'status', 'dicipta'])
+        && teks(d.ref, 30) && teks(d.nama, 80) && d.nama.size() > 0
+        && d.tingkatan in ['Tingkatan 1', 'Tingkatan 2', 'Tingkatan 3']
+        && teks(d.kelas, 40) && d.sokongan is bool && teks(d.sokonganNota, 500)
+        && d.topik is list && d.topik.size() > 0 && d.topik.size() <= 6
+        && teks(d.nota, 1000)
+        && d.mod in ['Chat', 'Panggilan audio', 'Video call', 'E-mel']
+        && teks(d.emel, 120) && teks(d.tel, 25)
+        && d.setuju == true && d.status == 'baharu' && d.dicipta == request.time;
+    }
+  }
+}

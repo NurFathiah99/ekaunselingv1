@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel kaunselor</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#FFF4D6;color:#1B1B1F;font:600 16px/1.5 Nunito,system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 50px}
+h1,h2{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:1px;line-height:1.1;margin:0}
+h1{font-size:40px}h2{font-size:26px}
+.box{background:#fff;border:3px solid #1B1B1F;border-radius:16px;box-shadow:5px 5px 0 #1B1B1F;padding:16px 18px;margin-top:18px;overflow-wrap:anywhere}
+label{font-weight:800;display:block;margin:10px 0 4px}
+input,select,button{font:800 16px Nunito,sans-serif;min-height:44px;border:3px solid #1B1B1F;border-radius:12px;padding:6px 14px;background:#fff;color:#1B1B1F}
+input{width:100%}button{cursor:pointer}.y{background:#FFD23F}.d{background:#FFD9D6}
+:focus-visible{outline:4px solid #2D6CDF;outline-offset:2px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.kepala{justify-content:space-between}.kepala label{margin:0}
+dl{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;margin:10px 0}dt{font-weight:800}dd{margin:0;white-space:pre-wrap}
+#msg{color:#B3261E;font-weight:800}
+</style>
+</head>
+<body><main>
+<h1>Panel kaunselor</h1>
+<p id="msg" role="alert"></p>
+<form id="masuk" class="box" style="max-width:420px" hidden>
+<label for="em">E-mel</label><input id="em" type="email" autocomplete="username" required>
+<label for="pw">Kata laluan</label><input id="pw" type="password" autocomplete="current-password" required>
+<div class="bar"><button class="y">Log masuk</button></div>
+</form>
+<div id="panel" hidden>
+<div class="bar kepala"><span class="bar" style="margin:0"><label for="tapis">Status</label><select id="tapis"><option value="">Semua</option><option value="baharu">Baharu</option><option value="disahkan">Disahkan</option><option value="selesai">Selesai</option></select><button id="segar">Muat semula</button></span><button id="keluar">Log keluar</button></div>
+<div id="senarai"></div>
+</div>
+</main>
+<script type="module">
+import {firebaseConfig,sudahDiisi} from './firebase-config.js';
+const $=id=>document.getElementById(id),msg=t=>{$('msg').textContent=t};
+const el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+if(!sudahDiisi)msg('Isi firebase-config.js dahulu.');
+else{
+const fb=await import('./vendor/firebase.js');
+const app=fb.initializeApp(firebaseConfig),db=fb.getFirestore(app),auth=fb.getAuth(app);
+let data=[];
+fb.onAuthStateChanged(auth,async u=>{
+  data=[];$('senarai').replaceChildren();$('panel').hidden=true;$('masuk').hidden=!!u;
+  if(!u)return;
+  try{
+    if(!(await fb.getDoc(fb.doc(db,'kaunselor',u.uid))).exists()){await fb.signOut(auth);msg('Akaun ini belum didaftarkan sebagai kaunselor. UID: '+u.uid);return}
+    msg('');$('panel').hidden=false;await muat();
+  }catch(e){console.error(e);$('panel').hidden=true;$('masuk').hidden=false;msg('Tidak dapat menyemak akaun. Pastikan firestore.rules telah diterbitkan.')}
+});
+$('masuk').addEventListener('submit',async e=>{e.preventDefault();msg('');
+  try{await fb.signInWithEmailAndPassword(auth,$('em').value,$('pw').value)}catch(x){console.error(x);msg('Log masuk gagal. Semak e-mel dan kata laluan.')}
+  $('pw').value='';
+});
+$('keluar').onclick=()=>fb.signOut(auth);$('segar').onclick=()=>muat();$('tapis').onchange=lukis;
+async function muat(){
+  try{const q=await fb.getDocs(fb.collection(db,'tempahan'));data=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.id<b.id?-1:1);msg('');lukis()}
+  catch(e){console.error(e);msg('Tempahan tidak dapat dimuatkan.')}
+}
+async function buat(f){try{await f();await muat()}catch(e){console.error(e);msg('Perubahan gagal disimpan.')}}
+function lukis(){
+  const t=$('tapis').value,x=data.filter(d=>!t||d.status===t);
+  $('senarai').replaceChildren(...(x.length?x.map(kad):[el('p','Tiada tempahan.')]));
+}
+function kad(d){
+  const c=el('article'),dl=el('dl'),bar=el('div'),s=el('select'),h=el('button','Padam');
+  c.className='box';bar.className='bar';h.className='d';
+  c.append(el('h2',d.tarikh+', '+d.jam+':00 · '+d.nama));
+  for(const [k,v] of [['Rujukan',d.ref],['Tingkatan',d.tingkatan+(d.kelas?', '+d.kelas:'')],['Topik',d.topik.join(', ')],['Mod',d.mod],['Nota',d.nota],['Sokongan',d.sokongan?(d.sokonganNota||'Ya'):''],['E-mel',d.emel],['Telefon',d.tel]])if(v)dl.append(el('dt',k),el('dd',v));
+  s.setAttribute('aria-label','Status '+d.ref);
+  for(const v of ['baharu','disahkan','selesai']){const o=el('option',v[0].toUpperCase()+v.slice(1));o.value=v;s.append(o)}
+  s.value=d.status;s.onchange=()=>buat(()=>fb.updateDoc(fb.doc(db,'tempahan',d.id),{status:s.value}));
+  h.onclick=()=>{if(confirm('Padam tempahan '+d.ref+' secara kekal? Slot akan dibuka semula.'))buat(()=>{const b=fb.writeBatch(db);b.delete(fb.doc(db,'tempahan',d.id));b.delete(fb.doc(db,'slots',d.id));return b.commit()})};
+  bar.append(s,h);c.append(dl,bar);return c;
+}
+}
+</script>
+</body></html>
