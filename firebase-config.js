@@ -6,4 +6,7 @@ export const firebaseConfig = {
   messagingSenderId: "982252704331",
   appId: "1:982252704331:web:42d0b306bf162e7c8273ce"
 };
-export const sudahDiisi = !Object.values(firebaseConfig).some(v => v === "" || v.startsWith("PASTE"));
+// Di komputer sendiri (localhost) guna pangkalan data palsu, jadi ujian tidak sentuh data sebenar
+export const lokal = ["localhost", "127.0.0.1"].includes(location.hostname);
+export const pangkalan = lokal ? "./local/local-db.js" : "./vendor/firebase.js";
+export const sudahDiisi = lokal || !Object.values(firebaseConfig).some(v => v === "" || v.startsWith("PASTE"));

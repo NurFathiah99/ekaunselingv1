@@ -1,0 +1,179 @@
+/* Jarak antara bahagian laman sahaja. Semua komponen datang dari style.css. */
+main > section { padding-block: var(--space-6); }
+main > section > .container { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+/* Butiran tempahan memenuhi lebar kad di panel kaunselor */
+.appointment .summary { justify-self: stretch; }
+/* Potret kartun kaunselor */
+#kaunselor .avatar { width: 5.5rem; height: 5.5rem; overflow: hidden; border: 3px solid var(--c-ink); }
+#kaunselor .avatar svg { display: block; width: 100%; height: 100%; }
+@media (min-width: 48em) { main > section { padding-block: var(--space-7); } }
+
+/* Gerakan lembut. style.css mematikan gerakan jika peranti meminta kurang gerakan. */
+@keyframes laman-masuk { from { opacity: 0; translate: var(--dari, 0) var(--dari-y, 0); } }
+#f[data-arah] > .step { animation: laman-masuk 260ms var(--ease); }
+#f[data-arah='depan'] { --dari: 1.25rem; }
+#f[data-arah='belakang'] { --dari: -1.25rem; }
+.progress li { transition: border-color 260ms, color 260ms; }
+.reader__panel, .nav[data-open], [data-show-when], .field__error { --dari: 0; --dari-y: -0.5rem; animation: laman-masuk var(--base) var(--ease); }
+#slots { transition: opacity var(--base); }
+#slots[aria-busy='true'] { opacity: 0.5; }
+
+/* Jawapan soalan lazim terbuka dan tertutup perlahan */
+.faq { interpolate-size: allow-keywords; }
+.faq details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 260ms var(--ease), opacity 260ms, content-visibility 260ms allow-discrete; }
+.faq details[open]::details-content { block-size: auto; opacity: 1; }
+
+/* Dialog pudar masuk dan keluar */
+.dialog, .dialog::backdrop { opacity: 0; transition: opacity var(--base), translate var(--base) var(--ease), display var(--base) allow-discrete, overlay var(--base) allow-discrete; }
+.dialog { translate: 0 1rem; }
+.dialog[open], .dialog[open]::backdrop { opacity: 1; }
+.dialog[open] { translate: 0 0; }
+@starting-style {
+  .dialog[open], .dialog[open]::backdrop { opacity: 0; }
+  .dialog[open] { translate: 0 1rem; }
+}
+/* Bahagian ini tidak dicapai oleh peraturan dalam style.css */
+@media (prefers-reduced-motion: reduce) {
+  .faq details::details-content, .dialog::backdrop { transition: none; }
+}
+
+/* Cerita komik dalam bahagian Tentang */
+#tentang p { max-width: 62ch; }
+.cerita { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.cerita[hidden] { display: none; }
+.cerita:not([hidden]) { --dari-y: 0.5rem; animation: laman-masuk 260ms var(--ease); }
+.komik { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); list-style: none; }
+.komik > li { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4) var(--space-4) 0; overflow: hidden; background: var(--c-sky); color: var(--c-ink); border: 3px solid var(--c-ink); border-radius: var(--radius-lg); }
+.komik > li:nth-child(2) { background: var(--c-cream); }
+.komik > li:nth-child(3) { background: var(--c-mint); }
+.komik h4 { display: flex; align-items: center; gap: var(--space-3); min-height: 3.25rem; line-height: 1.25; }
+.komik .strip__num { font-size: 2.75rem; }
+.komik .bubble { padding: var(--space-3) var(--space-4); line-height: 1.4; }
+.komik .bubble::before { left: var(--ekor, 2rem); }
+.komik .bubble::after { left: calc(var(--ekor, 2rem) + 3px); }
+.komik__kawal { display: none; }
+.komik svg { display: block; max-width: none; width: calc(100% + 2 * var(--space-4)); margin: auto calc(var(--space-4) * -1) 0; }
+.cerita__tutup { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.cerita__tutup p { flex: 1 1 20rem; }
+/* Infografik: kad teks */
+.komik--info > li { padding-bottom: var(--space-5); line-height: 1.5; }
+.komik--info > li:nth-child(3n+1) { background: var(--c-sky); }
+.komik--info > li:nth-child(3n+2) { background: var(--c-cream); }
+.komik--info > li:nth-child(3n) { background: var(--c-mint); }
+.komik--info ul { display: grid; gap: var(--space-2); padding-left: 1.25rem; }
+.kad-info__lencana { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.kad-info__lencana .badge { background: var(--c-white); border: 2px solid var(--c-ink); }
+@media (min-width: 64em) { .komik { grid-template-columns: repeat(4, minmax(0, 1fr)); } .komik--info { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Telefon: leret panel ke sisi, panel seterusnya kelihatan sedikit */
+@media (max-width: 39.99em) {
+  .tabs__list { display: grid; grid-template-columns: 1fr 1fr; }
+  .komik { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-4); scroll-padding-inline: var(--space-4); }
+  .komik > li { flex: 0 0 82%; scroll-snap-align: start; }
+  .komik__kawal { display: flex; align-items: center; justify-content: center; gap: var(--space-5); font-weight: 800; }
+  .cerita__tutup .btn { width: 100%; }
+}
+
+.komik__kawal button:first-child .icon { rotate: 180deg; }
+.komik__kawal p { min-width: 4ch; text-align: center; }
+.komik__kawal [aria-disabled='true'] { opacity: 0.4; box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) { .komik { scroll-behavior: smooth; } }
+
+/* Bar tempahan di bawah skrin telefon */
+.bar-tempah { display: none; }
+@media (max-width: 47.99em) {
+  .bar-tempah { display: flex; flex-wrap: nowrap; position: fixed; inset: auto 0 0; visibility: hidden; translate: 0 100%; transition: translate var(--base) var(--ease), visibility var(--base); }
+  .bar-tempah--tunjuk { visibility: visible; translate: 0 0; }
+  .bar-tempah .btn { flex: none; white-space: nowrap; }
+  [data-text="larger"] .bar-tempah p { display: none; }
+  [data-text="larger"] .bar-tempah .btn { flex: 1; }
+}
+
+/* Panel kaunselor: kumpulan ikut hari */
+.kumpulan { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.kumpulan h2 { font-size: var(--text-xl); }
+
+/* Warna dan kebolehbacaan ------------------------------------------- */
+/* Menguatkan nilai dalam tokens.css: tulisan lebih tebal dan gelap, warna lebih jelas */
+:root {
+  --text-sm: 1rem;
+  --text-muted: #3D4A66;
+  --border: #B7C4DB;
+  --border-strong: #5A6785;
+  --edge: #B7C4DB;
+  --c-sky: #CFE1FF;
+  --c-cream: #FFEBAD;
+  --c-mint: #C3EDD9;
+  --danger-bg: #FFE3DF;
+  --success-bg: #D3F1E2;
+  --warning-bg: #FFEBAD;
+  --warning-text: #5F3A00;
+  --jalur-biru: #EAF2FF;
+  --jalur-krim: #FFF6DC;
+}
+body { font-weight: 600; }
+.lead { font-weight: 700; }
+.field__hint, .field__count, .choice small, .day small { color: var(--text); }
+.choice:has(:checked) small, .day:has(:checked) small { color: inherit; }
+.tabs__list button { color: var(--text); }
+
+/* Banner atas: biru pekat, tiada corak di belakang tulisan */
+#top { --heading: var(--c-white); --focus: var(--c-yellow); background: var(--c-blue); color: var(--c-white); padding-block: 0; }
+.hero { padding-inline: 0; }
+.hero::before { content: none; }
+#top .assurances .icon { color: var(--c-yellow); }
+.hero__art { color: var(--c-ink); }
+
+/* Jalur warna memisahkan bahagian */
+#cara, #soalan { background: var(--jalur-krim); }
+#tempah { background: var(--jalur-biru); }
+#f { padding: clamp(1rem, 3vw, 2rem); background: var(--surface); border: 3px solid var(--c-ink); border-radius: var(--radius-lg); }
+#kaunselor .card { border-color: var(--c-ink); }
+.emergency { border: 3px solid var(--danger); }
+.site-footer { --text-muted: #D9E2F2; background: var(--c-ink); color: var(--c-white); border-top: 0; }
+
+/* Panel kaunselor */
+.halaman-panel { background: var(--jalur-biru); }
+.halaman-panel .appointment { border-color: var(--border-strong); }
+/* Huruf komik hanya ada satu ketebalan */
+.logo, .logo b, .strip__num { font-weight: 400; font-synthesis: none; }
+.komik h4 { font-weight: 800; }
+.chip[aria-pressed='true'] { background: var(--selected); color: var(--on-selected); }
+/* Hari keempat kelihatan separuh, tanda boleh dileret */
+@media (max-width: 40em) { .days .day { width: 5rem; padding-inline: 0; } }
+
+/* Borang penuh dan ringkasan di panel kaunselor */
+.halaman-panel .summary dd { min-width: 0; overflow-wrap: anywhere; white-space: pre-line; }
+.halaman-panel .summary > div { align-items: start; }
+#dlgBorang { max-height: 85dvh; overflow-y: auto; }
+#borangHubungi:not(:has(a)) { display: none; }
+
+/* Logo utama */
+.logo { flex-shrink: 0; }
+.logo img { display: block; width: 12.5rem; max-width: 100%; height: auto; }
+
+/* Gambar kecil gaya logo */
+.gambar { display: block; flex: none; width: 3.25rem; height: 3.25rem; }
+.gambar--besar { width: 6rem; height: 6rem; }
+.choice .gambar { margin-left: auto; }
+#cara .gambar { width: 5rem; height: 5rem; }
+
+/* Pilihan masa seperti kerusi wayang */
+.petunjuk { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; padding: 0; list-style: none; }
+.petunjuk li { display: flex; align-items: center; gap: var(--space-2); }
+.petunjuk__kotak { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 2px solid var(--selected); border-radius: 0.6rem 0.6rem 0.25rem 0.25rem; background: var(--surface); font-weight: 800; line-height: 1; }
+.petunjuk__kotak--pilih { background: var(--selected); color: var(--on-selected); }
+.petunjuk__kotak--pilih::before { content: '✓'; }
+.petunjuk__kotak--ditempah { border-color: #4A556E; background: #4A556E; color: #fff; }
+.petunjuk__kotak--ditempah::before { content: '✕'; }
+.kerusi { grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: var(--space-3) var(--space-2); max-width: 38rem; }
+.kerusi .choice { position: relative; justify-content: center; min-height: 5.25rem; padding: var(--space-2) var(--space-1); border: 2px solid var(--selected); border-radius: 1.25rem 1.25rem 0.5rem 0.5rem; box-shadow: 0 5px 0 var(--selected); text-align: center; }
+.kerusi .choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.kerusi .choice b { font-size: 1.25rem; }
+.kerusi .choice:has(:checked) { background: var(--selected); color: var(--on-selected); box-shadow: 0 2px 0 var(--c-ink); }
+.kerusi .choice:has(:checked) b::before { content: '✓ '; }
+.kerusi .choice:has(:disabled) { transform: none; border: 2px solid #4A556E; background: #4A556E; color: #fff; box-shadow: none; }
+.kerusi .choice:has(:disabled) small { color: inherit; }
+.kerusi .choice:has(:disabled) b { font-weight: 800; text-decoration: none; }
+.kerusi .choice:has(:disabled) b::before { content: '✕ '; }
+.kerusi[aria-busy] .choice { opacity: 0.55; }
+@media (min-width: 40em) { .kerusi { grid-template-columns: repeat(4, 1fr); } }

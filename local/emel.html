@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Peti e-mel ujian</title>
+<link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/laman.css"></head>
+<body class="halaman-panel"><main><section><div class="container form">
+<h2 role="heading" aria-level="1">Peti e-mel ujian</h2>
+<p>E-mel yang kaunselor akan terima. E-mel sebenar hanya dihantar jika fail .env sudah diisi.</p>
+<div class="form" id="peti"></div>
+<div class="row"><a class="btn btn--secondary" href="/">Laman tempahan</a><a class="btn btn--secondary" href="/admin">Panel kaunselor</a></div>
+</div></section></main>
+<script type="module">
+const semua=JSON.parse(localStorage.getItem('ujian-emel')||'[]').reverse(),peti=document.getElementById('peti');
+if(!semua.length){const k=document.createElement('div');k.className='empty';k.textContent='Belum ada e-mel.';peti.append(k)}
+for(const m of semua){const a=document.createElement('article'),b=document.createElement('div'),h=document.createElement('h3'),p=document.createElement('p');a.className='appointment';b.className='appointment__body';h.textContent=m.subject;p.style.cssText='white-space:pre-line;overflow-wrap:anywhere';p.textContent=m.text;const s=document.createElement('p');s.textContent=m.hasil||'';s.style.cssText='font-weight:800;overflow-wrap:anywhere';b.append(h,s,p);a.append(b);peti.append(a)}
+</script></body></html>

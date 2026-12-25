@@ -1,0 +1,6 @@
+# private notes and chat memory, the repository is public
+docs/
+# secret keys (Resend), import the same file in Vercel
+.env
+.env.*
+__pycache__/

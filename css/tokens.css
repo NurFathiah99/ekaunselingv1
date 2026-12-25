@@ -1,0 +1,99 @@
+/* Design tokens. Mirrors tokens.json; change both together. */
+
+:root {
+  /* Raw brand palette: only for illustrations and comic panels */
+  --c-ink: #1E2A44;
+  --c-yellow: #FFD23F;
+  --c-orange: #FF7A1A;
+  --c-cream: #FFF8E6;
+  --c-sky: #E3EEFF;
+  --c-mint: #DFF5EC;
+  --c-blue: #2450B2;
+  --c-green: #1F7A5E;
+  --c-red: #C62828;
+  --c-white: #FFFFFF;
+
+  /* Type */
+  --font-display: 'Bangers', 'Arial Black', sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --text-sm: 0.9375rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.3125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+  --text-hero: clamp(3.25rem, 2rem + 5.6vw, 6.25rem);
+  --leading: 1.7;
+  --measure: 62ch;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  /* Shape */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.375rem;
+  --radius-pill: 999px;
+  --shadow-press: 0 4px 0 var(--lip);
+  --shadow-float: 0 12px 32px rgb(30 42 68 / 0.16);
+  --touch: 3rem;
+  --container: 74rem;
+
+  /* Motion */
+  --fast: 120ms;
+  --base: 200ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Colour roles. Light only for now: a dark theme can be added later by
+   redefining these names under [data-theme='dark']. */
+:root {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F1F5FC;
+  --text: #1E2A44;
+  --text-muted: #53607A;
+  --heading: #1E2A44;
+  --accent: #BF4F00;
+  --border: #DCE4F0;
+  --border-strong: #75819B;
+  --edge: #C9D4E8;
+  --link: #2450B2;
+  --action: #FFD23F;
+  --action-hover: #FFC824;
+  --on-action: #1E2A44;
+  --lip: #C99500;
+  --selected: #2450B2;
+  --selected-bg: #E8EFFF;
+  --on-selected: #FFFFFF;
+  --focus: #2450B2;
+  --danger: #C62828;
+  --on-danger: #FFFFFF;
+  --danger-text: #B3231B;
+  --danger-bg: #FFF0EE;
+  --success-text: #17634B;
+  --success-bg: #E6F6EF;
+  --info-text: #2450B2;
+  --info-bg: #EAF1FF;
+  --warning-text: #7A4B00;
+  --warning-bg: #FFF6DA;
+}
+
+/* Reader settings, set from the "Aa" panel */
+[data-text='large'] { font-size: 112.5%; }
+[data-text='larger'] { font-size: 125%; }
+
+[data-reading='easy'] {
+  --font-display: var(--font-body);
+  --leading: 1.95;
+  --measure: 52ch;
+  --text-hero: clamp(2.25rem, 1.6rem + 3vw, 4rem);
+}

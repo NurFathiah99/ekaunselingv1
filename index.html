@@ -2,314 +2,566 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Tempah janji temu e-kaunseling</title>
 <meta name="description" content="Prototaip laman tempahan e-kaunseling, kempen Sahabat Bukan Pembuli.">
 <meta name="robots" content="noindex">
+<link rel="icon" href="img/ikon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/ikon-telefon.png">
+<meta property="og:title" content="Ekaunseling: tempah janji temu">
+<meta property="og:description" content="Prototaip laman tempahan e-kaunseling, kempen Sahabat Bukan Pembuli.">
+<meta property="og:image" content="https://ekaunseling.nurfathi.me/img/kongsi.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#FFF4D6,#17171B);--card:light-dark(#FFFFFF,#24242B);--ink:light-dark(#1B1B1F,#F4F1E8);--line:light-dark(#1B1B1F,#F4F1E8);--y:#FFD23F;--b:#2D6CDF;--o:#FF7A1A;--dot:light-dark(rgba(27,27,31,.12),rgba(244,241,232,.08))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg) radial-gradient(var(--dot) 1.6px,transparent 1.8px) 0 0/14px 14px;color:var(--ink);font:600 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.bang{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:1px;line-height:1.05;margin:0}
-.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
-.box{background:var(--card);border:4px solid var(--line);border-radius:18px;box-shadow:6px 6px 0 var(--line)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;font:400 24px/1 Bangers,Impact,sans-serif;letter-spacing:1px;color:#1B1B1F;background:var(--y);border:4px solid #1B1B1F;border-radius:999px;box-shadow:4px 4px 0 #1B1B1F;cursor:pointer;text-decoration:none}
-.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #1B1B1F}
-:focus-visible{outline:4px solid var(--b);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/laman.css">
+<script src="js/prefs.js"></script>
+<script src="js/main.js" defer></script>
 </head>
 <body>
-
-<style>
-.demo{background:#1B1B1F;color:var(--y);text-align:center;font-weight:800;font-size:14px;padding:8px 14px}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0}
-.logo{font:400 26px/1 Bangers,Impact,sans-serif;letter-spacing:1px;color:var(--ink);text-decoration:none}
-.logo b{color:var(--o);font-weight:400}
-nav .links{display:flex;gap:16px;flex-wrap:wrap;font-weight:800}
-nav .links a{color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
-</style>
-<div class="demo">Prototaip tugasan kursus SMK3063 sahaja. Jangan masukkan maklumat peribadi sebenar.</div>
-<div class="wrap">
-<nav>
-<a class="logo" href="#top">Sahabat <b>Bukan</b> Pembuli</a>
-<div class="links"><a href="#cara">Cara</a><a href="#tempah">Tempah</a><a href="#kaunselor">Kaunselor</a><a href="#soalan">Soalan</a><a href="#kecemasan">Kecemasan</a></div>
+<a class="skip-link" href="#kandungan">Terus ke kandungan</a>
+<div class="notice"><p class="container">Prototaip tugasan kursus SMK3063 sahaja. Jangan masukkan maklumat peribadi sebenar.</p></div>
+<header class="site-header">
+<div class="container site-header__bar">
+<a class="logo" href="#top"><img src="img/logo.png" alt="Ekaunseling" width="640" height="159"></a>
+<nav class="nav" id="menu" aria-label="Utama" data-spy>
+<ul>
+<li><a href="#tentang">Tentang</a></li>
+<li><a href="#cara">Cara</a></li>
+<li><a href="#tempah">Tempah</a></li>
+<li><a href="#kaunselor">Kaunselor</a></li>
+<li><a href="#soalan">Soalan</a></li>
+<li><a class="nav__urgent" href="#kecemasan"><span class="icon icon--phone" aria-hidden="true"></span>Kecemasan</a></li>
+</ul>
 </nav>
+<div class="reader">
+<button class="btn btn--secondary btn--sm btn--icon" type="button" data-disclosure aria-expanded="false" aria-controls="bacaan" aria-label="Tetapan bacaan">Aa</button>
+<div class="reader__panel" id="bacaan" hidden>
+<fieldset class="segmented">
+<legend>Saiz tulisan</legend>
+<div class="segmented__options">
+<label><input type="radio" name="pref-text" value="normal" data-pref="text">Biasa</label>
+<label><input type="radio" name="pref-text" value="large" data-pref="text">Besar</label>
+<label><input type="radio" name="pref-text" value="larger" data-pref="text">Lebih besar</label>
 </div>
+</fieldset>
+<label class="switch">Mod mudah baca
+<input type="checkbox" role="switch" value="easy" data-pref="reading">
+</label>
+</div>
+</div>
+<button class="btn btn--secondary btn--sm" type="button" data-quick-exit aria-label="Keluar cepat">Keluar</button>
+<button class="btn btn--secondary btn--sm btn--icon menu-toggle" type="button" data-disclosure="menu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span class="icon icon--menu" aria-hidden="true"></span></button>
+</div>
+</header>
 
-<style>
-.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px;align-items:center;padding:18px 0 34px}
-.hero h1{font-size:clamp(48px,8vw,84px);color:var(--y);-webkit-text-stroke:3px #1B1B1F;text-shadow:5px 5px 0 #1B1B1F}
-.hero p{font-size:19px;max-width:34em;margin:14px 0 20px}
-.hero .art{background:#DCEBFF;padding:14px 14px 0;overflow:hidden}
-.tag{display:inline-block;background:#1B1B1F;color:var(--y);font-weight:900;font-size:14px;padding:5px 14px;border-radius:999px;margin-bottom:12px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.pills span{background:var(--card);border:3px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px}
-</style>
-<div class="wrap" id="top">
-<section class="hero">
+<main id="kandungan" tabindex="-1">
+<section id="top">
+<div class="container">
+<div class="hero">
+<div class="hero__grid">
+<div class="hero__text">
+<h1 class="hero__title">Nak cerita? Kami dengar.</h1>
+<p class="lead">Dibuli, nampak kawan dibuli, atau rasa tertekan? Tempah sesi e-kaunseling dengan kaunselor pelatih UMT. Sulit, percuma dan boleh dibuat dari telefon.</p>
+<a class="btn btn--primary btn--lg btn--wide" href="#tempah">Tempah janji temu</a>
+<ul class="assurances">
+<li><span class="icon icon--check" aria-hidden="true"></span>Sulit</li>
+<li><span class="icon icon--check" aria-hidden="true"></span>Percuma</li>
+<li><span class="icon icon--check" aria-hidden="true"></span>Tingkatan 1 hingga 3</li>
+<li><span class="icon icon--check" aria-hidden="true"></span>Mesra murid PPKI</li>
+</ul>
+</div>
+<div class="hero__art"><svg viewBox="0 40 480 280" role="img" aria-label="Tiga pelajar kartun gembira, seorang memegang telefon untuk chat dengan kaunselor" width="480" height="280"><path d="M0 300 L480 300" stroke="#1E2A44" stroke-width="4"/><g transform="translate(110,300) scale(0.9,0.9)" stroke="#1E2A44" stroke-width="4.444444444444445" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-38" cy="-64" r="8" fill="#C68B59"/><path d="M26 -110 L52 -170" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L52 -170" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="52" cy="-170" r="8" fill="#C68B59"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><circle cx="0" cy="-150" r="31" fill="#C68B59"/><path d="M-32 -152 Q-34 -188 0 -186 Q34 -188 32 -152 Q20 -168 4 -164 Q-14 -172 -32 -152 Z" fill="#1E2A44"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/></g><g transform="translate(235,300) scale(0.95,0.95)" stroke="#1E2A44" stroke-width="4.2105263157894735" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 -150 Q-38 -95 -26 -88 L26 -88 Q38 -95 34 -150 Z" fill="#3B2314"/><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><path d="M-30 -70 L30 -70 L38 -30 L-38 -30 Z" fill="#1F7A5E"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-38" cy="-64" r="8" fill="#8D5A3B"/><path d="M26 -110 L8 -84" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L8 -84" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="8" cy="-84" r="8" fill="#8D5A3B"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><circle cx="0" cy="-150" r="31" fill="#8D5A3B"/><path d="M-33 -146 Q-36 -190 0 -188 Q36 -190 33 -146 Q18 -172 -6 -166 Q-20 -164 -33 -146 Z" fill="#3B2314"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><rect x="-2" y="-112" width="22" height="34" rx="5" fill="#2450B2"/><rect x="2" y="-107" width="14" height="22" rx="2" fill="#BFE3FF" stroke-width="2"/></g><g transform="translate(360,300) scale(0.9,0.9)" stroke="#1E2A44" stroke-width="4.444444444444445" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><path d="M-30 -70 L30 -70 L38 -30 L-38 -30 Z" fill="#1F7A5E"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-50 -176" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-50 -176" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-50" cy="-176" r="8" fill="#F2C29B"/><path d="M26 -110 L50 -176" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L50 -176" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="50" cy="-176" r="8" fill="#F2C29B"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><path d="M-40 -150 Q-40 -196 0 -196 Q40 -196 40 -150 L46 -108 Q0 -96 -46 -108 Z" fill="#E8EEF9"/><circle cx="0" cy="-148" r="24" fill="#F2C29B"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/></g><g stroke="#1E2A44" stroke-width="3.5" stroke-linejoin="round"><rect x="270" y="64" width="120" height="44" rx="16" fill="#FFFFFF"/><path d="M290 108 l-10 16 22 -16z" fill="#FFFFFF"/></g><text x="330" y="93" text-anchor="middle" font-family="Bangers, sans-serif" font-size="22" fill="#1E2A44">KAMI DENGAR!</text><g fill="#FFD23F" stroke="#1E2A44" stroke-width="3"><path d="M50 80 l6 14 14 2 -10 10 3 14 -13 -7 -13 7 3 -14 -10 -10 14 -2z"/><path d="M430 140 l5 11 12 2 -9 8 2 12 -10 -6 -11 6 2 -12 -9 -8 12 -2z"/></g></svg></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="tentang">
+<div class="container">
 <div>
-<span class="tag">Program Remaja Peduli, Sekolah Selamat</span>
-<h1>Nak cerita? Kami dengar.</h1>
-<p>Dibuli, nampak kawan dibuli, atau rasa tertekan? Tempah sesi e-kaunseling dengan kaunselor sekolah. Sulit, percuma dan boleh dibuat dari telefon.</p>
-<a class="btn" href="#tempah">Tempah janji temu</a>
-<div class="pills"><span>Sulit</span><span>Percuma</span><span>Tingkatan 1–3</span><span>Mesra murid PPKI</span></div>
+<h2>Tentang Sahabat Bukan Pembuli</h2>
+<p>Kempen pencegahan buli untuk murid Tingkatan 1 hingga 3, termasuk murid PPKI. Kami mahu lebih ramai murid kenal tanda buli, berani bersuara awal dan tahu di mana nak dapatkan bantuan.</p>
 </div>
-<div class="box art"><svg viewBox="0 40 480 280" role="img" aria-label="Tiga pelajar kartun gembira, seorang memegang telefon untuk chat dengan kaunselor" style="width:100%;height:auto;display:block"><path d="M0 300 L480 300" stroke="#1B1B1F" stroke-width="4"/><g transform="translate(110,300) scale(0.9,0.9)" stroke="#1B1B1F" stroke-width="4.444444444444445" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#2D4A8A"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#2D4A8A"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1B1B1F"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1B1B1F"/><path d="M-26 -110 L-38 -64" stroke="#1B1B1F" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-38" cy="-64" r="8" fill="#C68B59"/><path d="M26 -110 L52 -170" stroke="#1B1B1F" stroke-width="18.0" fill="none"/><path d="M26 -110 L52 -170" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="52" cy="-170" r="8" fill="#C68B59"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><circle cx="0" cy="-150" r="31" fill="#C68B59"/><path d="M-32 -152 Q-34 -188 0 -186 Q34 -188 32 -152 Q20 -168 4 -164 Q-14 -172 -32 -152 Z" fill="#1B1B1F"/><circle cx="-10" cy="-150" r="3.5" fill="#1B1B1F" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1B1B1F" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/></g><g transform="translate(235,300) scale(0.95,0.95)" stroke="#1B1B1F" stroke-width="4.2105263157894735" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 -150 Q-38 -95 -26 -88 L26 -88 Q38 -95 34 -150 Z" fill="#3B2314"/><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#1F6F5C"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#1F6F5C"/><path d="M-30 -70 L30 -70 L38 -30 L-38 -30 Z" fill="#1F6F5C"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1B1B1F"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1B1B1F"/><path d="M-26 -110 L-38 -64" stroke="#1B1B1F" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-38" cy="-64" r="8" fill="#8D5A3B"/><path d="M26 -110 L8 -84" stroke="#1B1B1F" stroke-width="18.0" fill="none"/><path d="M26 -110 L8 -84" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="8" cy="-84" r="8" fill="#8D5A3B"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><circle cx="0" cy="-150" r="31" fill="#8D5A3B"/><path d="M-33 -146 Q-36 -190 0 -188 Q36 -190 33 -146 Q18 -172 -6 -166 Q-20 -164 -33 -146 Z" fill="#3B2314"/><circle cx="-10" cy="-150" r="3.5" fill="#1B1B1F" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1B1B1F" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><rect x="-2" y="-112" width="22" height="34" rx="5" fill="#2D6CDF"/><rect x="2" y="-107" width="14" height="22" rx="2" fill="#BFE3FF" stroke-width="2"/></g><g transform="translate(360,300) scale(0.9,0.9)" stroke="#1B1B1F" stroke-width="4.444444444444445" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#1F6F5C"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#1F6F5C"/><path d="M-30 -70 L30 -70 L38 -30 L-38 -30 Z" fill="#1F6F5C"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1B1B1F"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1B1B1F"/><path d="M-26 -110 L-50 -176" stroke="#1B1B1F" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-50 -176" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-50" cy="-176" r="8" fill="#F2C29B"/><path d="M26 -110 L50 -176" stroke="#1B1B1F" stroke-width="18.0" fill="none"/><path d="M26 -110 L50 -176" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="50" cy="-176" r="8" fill="#F2C29B"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><path d="M-40 -150 Q-40 -196 0 -196 Q40 -196 40 -150 L46 -108 Q0 -96 -46 -108 Z" fill="#E8EEF9"/><circle cx="0" cy="-148" r="24" fill="#F2C29B"/><circle cx="-10" cy="-150" r="3.5" fill="#1B1B1F" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1B1B1F" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/></g><g stroke="#1B1B1F" stroke-width="3.5" stroke-linejoin="round"><rect x="270" y="64" width="120" height="44" rx="16" fill="#FFFFFF"/><path d="M290 108 l-10 16 22 -16z" fill="#FFFFFF"/></g><text x="330" y="93" text-anchor="middle" font-family="Bangers, sans-serif" font-size="22" fill="#1B1B1F">KAMI DENGAR!</text><g fill="#FFD23F" stroke="#1B1B1F" stroke-width="3"><path d="M50 80 l6 14 14 2 -10 10 3 14 -13 -7 -13 7 3 -14 -10 -10 14 -2z"/><path d="M430 140 l5 11 12 2 -9 8 2 12 -10 -6 -11 6 2 -12 -9 -8 12 -2z"/></g></svg></div>
+<div class="tabs">
+<div class="tabs__list" role="tablist" aria-label="Pilih cerita">
+<button type="button" role="tab" id="tab-bantu" aria-controls="cerita-bantu" aria-selected="true">Bantu kawan</button>
+<button type="button" role="tab" id="tab-kesan" aria-controls="cerita-kesan" aria-selected="false" tabindex="-1">Kesan buli</button>
+<button type="button" role="tab" id="tab-setara" aria-controls="cerita-setara" aria-selected="false" tabindex="-1">Setara</button>
+<button type="button" role="tab" id="tab-kempen" aria-controls="cerita-kempen" aria-selected="false" tabindex="-1">Kempen</button>
+</div>
+<div class="tabs__panel cerita" role="tabpanel" id="cerita-bantu" aria-labelledby="tab-bantu" tabindex="0">
+<div><h3>Sahabat bukan pembuli</h3>
+<p>Nampak kawan dibuli? Jangan diam. Kita boleh bantu!</p></div>
+<ol class="komik">
+<li><h4><span class="strip__num" aria-hidden="true">1</span>Ada kawan kena buli?</h4>
+<p class="bubble">Kenapa dia diam je... nampak takut.</p>
+<svg viewBox="202 52 322 258" role="img" aria-label="Seorang murid menangis di sebelah bayang besar yang memarahinya"><path d="M-400 300 L900 300" stroke="#1E2A44" stroke-width="4"/><g transform="translate(400,300)" fill="#9AA0AE" stroke="#1E2A44" stroke-width="4" stroke-linejoin="round"><rect x="-34" y="-80" width="68" height="76" rx="8"/><rect x="-42" y="-160" width="84" height="88" rx="24"/><circle cx="0" cy="-196" r="38"/><path d="M-14 -204 L-4 -198 M14 -204 L4 -198" stroke-width="5"/><path d="M42 -150 L96 -168" stroke-width="18" stroke-linecap="round"/><path d="M42 -150 L96 -168" stroke="#9AA0AE" stroke-width="11" stroke-linecap="round"/></g><g transform="translate(290,300) scale(0.95,0.95)" stroke="#1E2A44" stroke-width="4.2105263157894735" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-38" cy="-64" r="8" fill="#C68B59"/><path d="M26 -110 L38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="38" cy="-64" r="8" fill="#C68B59"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><circle cx="0" cy="-150" r="31" fill="#C68B59"/><path d="M-32 -152 Q-34 -188 0 -186 Q34 -188 32 -152 Q20 -168 4 -164 Q-14 -172 -32 -152 Z" fill="#1E2A44"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-9 -132 Q0 -140 9 -132" fill="none"/><path d="M-16 -157 L-5 -161 M16 -157 L5 -161" fill="none" stroke-width="3"/><path d="M14 -144 Q19 -134 14 -130 Q9 -134 14 -144 Z" fill="#6EC1FF" stroke-width="2"/></g><path d="M318 120 L326 96 M336 128 L352 110 M342 150 L362 146" stroke="#FF7A1A" stroke-width="6" stroke-linecap="round"/></svg></li>
+<li><h4><span class="strip__num" aria-hidden="true">2</span>Jangan biar dia sorang</h4>
+<p class="bubble" style="--ekor: 55%">Jom, aku teman kau. Kau tak keseorangan!</p>
+<svg viewBox="202 64 308 246" role="img" aria-label="Rakan bertudung memegang bahu murid yang sedih"><path d="M-400 300 L900 300" stroke="#1E2A44" stroke-width="4"/><g transform="translate(300,300) scale(0.95,0.95)" stroke="#1E2A44" stroke-width="4.2105263157894735" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-38" cy="-64" r="8" fill="#C68B59"/><path d="M26 -110 L38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="38" cy="-64" r="8" fill="#C68B59"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><circle cx="0" cy="-150" r="31" fill="#C68B59"/><path d="M-32 -152 Q-34 -188 0 -186 Q34 -188 32 -152 Q20 -168 4 -164 Q-14 -172 -32 -152 Z" fill="#1E2A44"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-9 -132 Q0 -140 9 -132" fill="none"/><path d="M-16 -157 L-5 -161 M16 -157 L5 -161" fill="none" stroke-width="3"/><path d="M14 -144 Q19 -134 14 -130 Q9 -134 14 -144 Z" fill="#6EC1FF" stroke-width="2"/></g><g transform="translate(410,300) scale(-0.98,0.98)" stroke="#1E2A44" stroke-width="4.081632653061225" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><path d="M-30 -70 L30 -70 L38 -30 L-38 -30 Z" fill="#1F7A5E"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-38" cy="-64" r="8" fill="#F2C29B"/><path d="M26 -110 L78 -112" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L78 -112" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="78" cy="-112" r="8" fill="#F2C29B"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><path d="M-40 -150 Q-40 -196 0 -196 Q40 -196 40 -150 L46 -108 Q0 -96 -46 -108 Z" fill="#E8EEF9"/><circle cx="0" cy="-148" r="24" fill="#F2C29B"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/></g><path d="M352 100 q-10 -18 6 -22 q6 -2 8 6 q2 -8 8 -6 q16 4 6 22 l-14 14 z" fill="#FF5A7A" stroke="#1E2A44" stroke-width="3"/></svg></li>
+<li><h4><span class="strip__num" aria-hidden="true">3</span>Cakap dengan kaunselor</h4>
+<p class="bubble">Hai, kami dengar. Ceritalah, semuanya sulit.</p>
+<svg viewBox="29 -39 436 349" role="img" aria-label="Murid memegang telefon dan berbual dengan kaunselor melalui chat"><path d="M-400 300 L900 300" stroke="#1E2A44" stroke-width="4"/><g transform="translate(90,300) scale(1.0,1.0)" stroke="#1E2A44" stroke-width="4.0" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 -150 Q-38 -95 -26 -88 L26 -88 Q38 -95 34 -150 Z" fill="#3B2314"/><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><path d="M-30 -70 L30 -70 L38 -30 L-38 -30 Z" fill="#1F7A5E"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-38" cy="-64" r="8" fill="#8D5A3B"/><path d="M26 -110 L8 -84" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L8 -84" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="8" cy="-84" r="8" fill="#8D5A3B"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><circle cx="0" cy="-150" r="31" fill="#8D5A3B"/><path d="M-33 -146 Q-36 -190 0 -188 Q36 -190 33 -146 Q18 -172 -6 -166 Q-20 -164 -33 -146 Z" fill="#3B2314"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><rect x="-2" y="-112" width="22" height="34" rx="5" fill="#2450B2"/><rect x="2" y="-107" width="14" height="22" rx="2" fill="#BFE3FF" stroke-width="2"/></g><g stroke="#1E2A44" stroke-width="4" stroke-linejoin="round"><rect x="310" y="120" width="140" height="176" rx="20" fill="#2450B2"/><rect x="320" y="138" width="120" height="138" rx="8" fill="#F4F8FF"/><rect x="328" y="150" width="80" height="26" rx="11" fill="#FFD23F" stroke-width="3"/><rect x="352" y="186" width="80" height="26" rx="11" fill="#BFE3FF" stroke-width="3"/><rect x="328" y="222" width="92" height="26" rx="11" fill="#FFD23F" stroke-width="3"/></g><path d="M130 220 Q210 200 300 220" stroke="#FF7A1A" stroke-width="5" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/></svg></li>
+<li><h4><span class="strip__num" aria-hidden="true">4</span>Sahabat sejati melindungi</h4>
+<p class="bubble" style="--ekor: 40%">Sekolah selamat bermula dengan kita!</p>
+<svg viewBox="165 46 330 264" role="img" aria-label="Tiga murid gembira mengangkat tangan bersama"><path d="M-400 300 L900 300" stroke="#1E2A44" stroke-width="4"/><g transform="translate(250,300) scale(0.82,0.82)" stroke="#1E2A44" stroke-width="4.878048780487805" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-50 -176" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-50 -176" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-50" cy="-176" r="8" fill="#F2C29B"/><path d="M26 -110 L50 -176" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L50 -176" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="50" cy="-176" r="8" fill="#F2C29B"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><circle cx="0" cy="-150" r="31" fill="#F2C29B"/><path d="M-32 -152 Q-34 -188 0 -186 Q34 -188 32 -152 Q20 -168 4 -164 Q-14 -172 -32 -152 Z" fill="#1E2A44"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/></g><g transform="translate(345,300) scale(0.86,0.86)" stroke="#1E2A44" stroke-width="4.651162790697675" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 -150 Q-38 -95 -26 -88 L26 -88 Q38 -95 34 -150 Z" fill="#3B2314"/><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><path d="M-30 -70 L30 -70 L38 -30 L-38 -30 Z" fill="#1F7A5E"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-50 -176" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-50 -176" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-50" cy="-176" r="8" fill="#8D5A3B"/><path d="M26 -110 L50 -176" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L50 -176" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="50" cy="-176" r="8" fill="#8D5A3B"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><circle cx="0" cy="-150" r="31" fill="#8D5A3B"/><path d="M-33 -146 Q-36 -190 0 -188 Q36 -190 33 -146 Q18 -172 -6 -166 Q-20 -164 -33 -146 Z" fill="#3B2314"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/></g><g transform="translate(437,300) scale(0.82,0.82)" stroke="#1E2A44" stroke-width="4.878048780487805" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><path d="M-30 -70 L30 -70 L38 -30 L-38 -30 Z" fill="#1F7A5E"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-50 -176" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-50 -176" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-50" cy="-176" r="8" fill="#C68B59"/><path d="M26 -110 L50 -176" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L50 -176" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="50" cy="-176" r="8" fill="#C68B59"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><path d="M-40 -150 Q-40 -196 0 -196 Q40 -196 40 -150 L46 -108 Q0 -96 -46 -108 Z" fill="#E8EEF9"/><circle cx="0" cy="-148" r="24" fill="#C68B59"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/></g><g fill="#FFD23F" stroke="#1E2A44" stroke-width="3"><path d="M200 70 l6 14 14 2 -10 10 3 14 -13 -7 -13 7 3 -14 -10 -10 14 -2z"/><path d="M300 64 l5 11 12 2 -9 8 2 12 -10 -6 -11 6 2 -12 -9 -8 12 -2z"/></g></svg></li>
+</ol>
+<div class="cerita__tutup"><p>Sesi awak sulit. Kaunselor hanya maklumkan pihak sekolah atau penjaga jika ada risiko awak atau orang lain dicederakan.</p>
+<a class="btn btn--secondary" href="#tempah">Tempah janji temu <span class="icon icon--arrow" aria-hidden="true"></span></a></div>
+</div>
+<div class="tabs__panel cerita" role="tabpanel" id="cerita-kesan" aria-labelledby="tab-kesan" tabindex="0" hidden>
+<div><h3>Buli bukan gurauan</h3>
+<p>Kesannya bukan sekejap. Ia boleh berpanjangan untuk semua yang terlibat.</p></div>
+<ol class="komik">
+<li><h4><span class="strip__num" aria-hidden="true">1</span>Mangsa: takut dan sedih</h4>
+<p class="bubble" style="--ekor: 38%">Aku takut nak pergi sekolah... rasa tak ada siapa faham.</p>
+<svg viewBox="167 53 321 257" role="img" aria-label="Murid menangis di bawah awan mendung"><path d="M-400 300 L900 300" stroke="#1E2A44" stroke-width="4"/><g stroke="#1E2A44" stroke-width="4" fill="#B9BFCC"><path d="M262 118 q-4 -30 26 -30 q10 -24 38 -14 q20 -16 40 6 q30 0 26 30 z"/></g><g fill="#6EC1FF" stroke="#1E2A44" stroke-width="2.5"><path d="M286 132 q5 10 0 14 q-5 -4 0 -14z"/><path d="M316 140 q5 10 0 14 q-5 -4 0 -14z"/><path d="M346 132 q5 10 0 14 q-5 -4 0 -14z"/><path d="M370 142 q5 10 0 14 q-5 -4 0 -14z"/></g><g transform="translate(325,300) scale(0.92,0.92)" stroke="#1E2A44" stroke-width="4.3478260869565215" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 -150 Q-38 -95 -26 -88 L26 -88 Q38 -95 34 -150 Z" fill="#3B2314"/><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><path d="M-30 -70 L30 -70 L38 -30 L-38 -30 Z" fill="#1F7A5E"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-38" cy="-64" r="8" fill="#F2C29B"/><path d="M26 -110 L38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="38" cy="-64" r="8" fill="#F2C29B"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><circle cx="0" cy="-150" r="31" fill="#F2C29B"/><path d="M-33 -146 Q-36 -190 0 -188 Q36 -190 33 -146 Q18 -172 -6 -166 Q-20 -164 -33 -146 Z" fill="#3B2314"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-9 -132 Q0 -140 9 -132" fill="none"/><path d="M-16 -157 L-5 -161 M16 -157 L5 -161" fill="none" stroke-width="3"/><path d="M14 -144 Q19 -134 14 -130 Q9 -134 14 -144 Z" fill="#6EC1FF" stroke-width="2"/></g></svg></li>
+<li><h4><span class="strip__num" aria-hidden="true">2</span>Pelajaran terjejas</h4>
+<p class="bubble">Susah nak fokus belajar. Markah pun jatuh.</p>
+<svg viewBox="206 78 290 232" role="img" aria-label="Murid sedih di sebelah meja dengan kertas ujian bergred E"><path d="M-400 300 L900 300" stroke="#1E2A44" stroke-width="4"/><g stroke="#1E2A44" stroke-width="4" stroke-linejoin="round"><rect x="330" y="214" width="130" height="14" rx="3" fill="#C98A4B"/><path d="M342 228 L342 298 M448 228 L448 298" stroke-width="8"/><rect x="360" y="174" width="58" height="40" rx="3" fill="#FFFFFF" transform="rotate(-8 389 194)"/></g><text x="380" y="205" font-family="Bangers, sans-serif" font-size="30" fill="#D6342C" transform="rotate(-8 389 194)">E</text><path d="M388 150 q14 -10 4 -22 M404 156 q14 -10 4 -22" stroke="#1E2A44" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="translate(285,300) scale(0.92,0.92)" stroke="#1E2A44" stroke-width="4.3478260869565215" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-38" cy="-64" r="8" fill="#C68B59"/><path d="M26 -110 L38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="38" cy="-64" r="8" fill="#C68B59"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><circle cx="0" cy="-150" r="31" fill="#C68B59"/><path d="M-32 -152 Q-34 -188 0 -186 Q34 -188 32 -152 Q20 -168 4 -164 Q-14 -172 -32 -152 Z" fill="#1E2A44"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-9 -132 Q0 -140 9 -132" fill="none"/><path d="M-16 -157 L-5 -161 M16 -157 L5 -161" fill="none" stroke-width="3"/><path d="M14 -144 Q19 -134 14 -130 Q9 -134 14 -144 Z" fill="#6EC1FF" stroke-width="2"/></g></svg></li>
+<li><h4><span class="strip__num" aria-hidden="true">3</span>Pembuli: ada akibatnya</h4>
+<p class="bubble" style="--ekor: 58%">Buli boleh membawa kepada tindakan disiplin, malah undang-undang.</p>
+<svg viewBox="203 56 318 254" role="img" aria-label="Murid berdiri di sebelah orang dewasa yang memegang surat tindakan"><path d="M-400 300 L900 300" stroke="#1E2A44" stroke-width="4"/><g stroke="#1E2A44" stroke-width="3.5" stroke-linejoin="round"><rect x="330" y="70" width="44" height="56" rx="4" fill="#FFFFFF"/><path d="M338 84 L366 84 M338 94 L366 94 M338 104 L356 104" stroke-width="3"/><circle cx="362" cy="116" r="7" fill="#D6342C"/></g><g transform="translate(300,300) scale(0.9,0.9)" stroke="#1E2A44" stroke-width="4.444444444444445" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-38" cy="-64" r="8" fill="#8D5A3B"/><path d="M26 -110 L38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="38" cy="-64" r="8" fill="#8D5A3B"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><circle cx="0" cy="-150" r="31" fill="#8D5A3B"/><path d="M-32 -152 Q-34 -188 0 -186 Q34 -188 32 -152 Q20 -168 4 -164 Q-14 -172 -32 -152 Z" fill="#1E2A44"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-7 -135 L7 -135" fill="none"/></g><g transform="translate(415,300) scale(-1.1,1.1)" stroke="#1E2A44" stroke-width="3.6363636363636362" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#3A3A44"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#3A3A44"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-38 -64" stroke="#7C5CBF" stroke-width="11" fill="none"/><circle cx="-38" cy="-64" r="8" fill="#F2C29B"/><path d="M26 -110 L38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L38 -64" stroke="#7C5CBF" stroke-width="11" fill="none"/><circle cx="38" cy="-64" r="8" fill="#F2C29B"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#7C5CBF"/><circle cx="0" cy="-150" r="31" fill="#F2C29B"/><path d="M-32 -152 Q-34 -188 0 -186 Q34 -188 32 -152 Q20 -168 4 -164 Q-14 -172 -32 -152 Z" fill="#1E2A44"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-7 -135 L7 -135" fill="none"/></g></svg></li>
+<li><h4><span class="strip__num" aria-hidden="true">4</span>Pemerhati: rasa bersalah</h4>
+<p class="bubble" style="--ekor: 34%">Patutnya aku tolong dia hari tu...</p>
+<svg viewBox="227 78 290 232" role="img" aria-label="Murid bertudung menangis sambil teringat rakan yang dibuli"><path d="M-400 300 L900 300" stroke="#1E2A44" stroke-width="4"/><g fill="#FFFFFF" stroke="#1E2A44" stroke-width="3"><circle cx="300" cy="124" r="6"/><circle cx="288" cy="104" r="9"/></g><g transform="translate(320,300) scale(0.95,0.95)" stroke="#1E2A44" stroke-width="4.2105263157894735" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><path d="M-30 -70 L30 -70 L38 -30 L-38 -30 Z" fill="#1F7A5E"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-38" cy="-64" r="8" fill="#F2C29B"/><path d="M26 -110 L38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="38" cy="-64" r="8" fill="#F2C29B"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><path d="M-40 -150 Q-40 -196 0 -196 Q40 -196 40 -150 L46 -108 Q0 -96 -46 -108 Z" fill="#E8EEF9"/><circle cx="0" cy="-148" r="24" fill="#F2C29B"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-9 -132 Q0 -140 9 -132" fill="none"/><path d="M-16 -157 L-5 -161 M16 -157 L5 -161" fill="none" stroke-width="3"/><path d="M14 -144 Q19 -134 14 -130 Q9 -134 14 -144 Z" fill="#6EC1FF" stroke-width="2"/></g><g opacity=".55"><g transform="translate(440,300) scale(0.6,0.6)" stroke="#1E2A44" stroke-width="6.666666666666667" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-38" cy="-64" r="8" fill="#C68B59"/><path d="M26 -110 L38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="38" cy="-64" r="8" fill="#C68B59"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><circle cx="0" cy="-150" r="31" fill="#C68B59"/><path d="M-32 -152 Q-34 -188 0 -186 Q34 -188 32 -152 Q20 -168 4 -164 Q-14 -172 -32 -152 Z" fill="#1E2A44"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-9 -132 Q0 -140 9 -132" fill="none"/><path d="M-16 -157 L-5 -161 M16 -157 L5 -161" fill="none" stroke-width="3"/><path d="M14 -144 Q19 -134 14 -130 Q9 -134 14 -144 Z" fill="#6EC1FF" stroke-width="2"/></g></g></svg></li>
+</ol>
+<div class="cerita__tutup"><p>Mangsa, pembuli atau pemerhati: semua boleh bercakap dengan kaunselor pelatih UMT secara sulit.</p>
+<a class="btn btn--secondary" href="#tempah">Tempah janji temu <span class="icon icon--arrow" aria-hidden="true"></span></a></div>
+</div>
+<div class="tabs__panel cerita" role="tabpanel" id="cerita-setara" aria-labelledby="tab-setara" tabindex="0" hidden>
+<div><h3>Berbeza tapi setara</h3>
+<p>Murid PPKI juga sahabat dan warga sekolah kita. Hormati, jangan buli.</p></div>
+<ol class="komik">
+<li><h4><span class="strip__num" aria-hidden="true">1</span>Hormati perbezaan</h4>
+<p class="bubble" style="--ekor: 55%">Jom ke kantin sama-sama! Aku tunggu kau.</p>
+<svg viewBox="211 78 290 232" role="img" aria-label="Murid berkerusi roda bersama rakan bertudung yang melambai"><path d="M-400 300 L900 300" stroke="#1E2A44" stroke-width="4"/><g transform="translate(300,300) scale(0.95,0.95)" stroke="#1E2A44" stroke-width="4.2105263157894735" stroke-linejoin="round" stroke-linecap="round"><path d="M-30 -66 L-40 -150" stroke-width="9"/><rect x="-34" y="-74" width="66" height="10" rx="4" fill="#5A6070"/><rect x="-14" y="-80" width="56" height="20" rx="8" fill="#2450B2"/><rect x="26" y="-66" width="18" height="52" rx="6" fill="#2450B2"/><ellipse cx="42" cy="-10" rx="15" ry="7" fill="#1E2A44"/><rect x="-28" y="-134" width="56" height="62" rx="16" fill="#FFFFFF"/><g transform="translate(0,-12)"><circle cx="0" cy="-150" r="31" fill="#C68B59"/><path d="M-32 -152 Q-34 -188 0 -186 Q34 -188 32 -152 Q20 -168 4 -164 Q-14 -172 -32 -152 Z" fill="#1E2A44"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/></g><circle cx="-8" cy="-40" r="40" fill="none" stroke-width="7"/><circle cx="-8" cy="-40" r="30" fill="none" stroke-width="3"/><path d="M-8 -70 L-8 -10 M-38 -40 L22 -40" stroke-width="3"/><circle cx="-8" cy="-40" r="6" fill="#5A6070"/><circle cx="52" cy="-9" r="9" fill="#5A6070"/><path d="M40 -60 L52 -18" stroke-width="5"/><path d="M24 -122 L18 -78" stroke="#1E2A44" stroke-width="18"/><path d="M24 -122 L18 -78" stroke="#FFFFFF" stroke-width="11"/><circle cx="18" cy="-76" r="8" fill="#C68B59"/></g><g transform="translate(415,300) scale(-0.92,0.92)" stroke="#1E2A44" stroke-width="4.3478260869565215" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><path d="M-30 -70 L30 -70 L38 -30 L-38 -30 Z" fill="#1F7A5E"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-38" cy="-64" r="8" fill="#F2C29B"/><path d="M26 -110 L52 -170" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L52 -170" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="52" cy="-170" r="8" fill="#F2C29B"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><path d="M-40 -150 Q-40 -196 0 -196 Q40 -196 40 -150 L46 -108 Q0 -96 -46 -108 Z" fill="#E8EEF9"/><circle cx="0" cy="-148" r="24" fill="#F2C29B"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/></g></svg></li>
+<li><h4><span class="strip__num" aria-hidden="true">2</span>Jangan ejek, jangan tiru</h4>
+<p class="bubble" style="--ekor: 38%">Mengejek cara kawan bercakap atau bergerak juga satu buli.</p>
+<svg viewBox="227 78 290 232" role="img" aria-label="Murid yang memakai alat bantu dengar menangis kerana diketawakan"><path d="M-400 300 L900 300" stroke="#1E2A44" stroke-width="4"/><g transform="translate(320,300) scale(0.95,0.95)" stroke="#1E2A44" stroke-width="4.2105263157894735" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-38" cy="-64" r="8" fill="#F2C29B"/><path d="M26 -110 L38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="38" cy="-64" r="8" fill="#F2C29B"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><circle cx="0" cy="-150" r="31" fill="#F2C29B"/><path d="M-32 -152 Q-34 -188 0 -186 Q34 -188 32 -152 Q20 -168 4 -164 Q-14 -172 -32 -152 Z" fill="#1E2A44"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-9 -132 Q0 -140 9 -132" fill="none"/><path d="M-16 -157 L-5 -161 M16 -157 L5 -161" fill="none" stroke-width="3"/><path d="M14 -144 Q19 -134 14 -130 Q9 -134 14 -144 Z" fill="#6EC1FF" stroke-width="2"/></g><g transform="translate(320,300) scale(0.95,0.95)" stroke="#1E2A44" stroke-width="4.2105263157894735" stroke-linejoin="round" stroke-linecap="round"><path d="M30 -158 q10 4 8 16 q-2 8 -8 8" fill="none" stroke="#FF7A1A" stroke-width="6"/></g><g fill="#B9BFCC" stroke="#1E2A44" stroke-width="3"><path d="M410 120 q-8 -18 8 -22 l40 0 q14 4 8 22 l-26 0 -14 14 2 -14z"/></g><text x="420" y="116" font-family="Bangers, sans-serif" font-size="20" fill="#1E2A44">HAHA</text></svg></li>
+<li><h4><span class="strip__num" aria-hidden="true">3</span>Tak semua nampak di mata</h4>
+<p class="bubble" style="--ekor: 30%">Ada kawan perlukan masa lebih atau suasana tenang. Bersabarlah.</p>
+<svg viewBox="233 78 290 232" role="img" aria-label="Murid memakai fon telinga di sebelah meja dengan buku"><path d="M-400 300 L900 300" stroke="#1E2A44" stroke-width="4"/><g transform="translate(330,300) scale(0.95,0.95)" stroke="#1E2A44" stroke-width="4.2105263157894735" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 -150 Q-38 -95 -26 -88 L26 -88 Q38 -95 34 -150 Z" fill="#3B2314"/><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><path d="M-30 -70 L30 -70 L38 -30 L-38 -30 Z" fill="#1F7A5E"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-38" cy="-64" r="8" fill="#8D5A3B"/><path d="M26 -110 L38 -64" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L38 -64" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="38" cy="-64" r="8" fill="#8D5A3B"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><circle cx="0" cy="-150" r="31" fill="#8D5A3B"/><path d="M-33 -146 Q-36 -190 0 -188 Q36 -190 33 -146 Q18 -172 -6 -166 Q-20 -164 -33 -146 Z" fill="#3B2314"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-7 -135 L7 -135" fill="none"/></g><g transform="translate(330,300) scale(0.95,0.95)" stroke="#1E2A44" stroke-width="4.2105263157894735" stroke-linejoin="round" stroke-linecap="round"><path d="M-36 -150 Q-38 -200 0 -200 Q38 -200 36 -150" fill="none" stroke-width="7"/><rect x="-44" y="-166" width="16" height="30" rx="7" fill="#2450B2"/><rect x="28" y="-166" width="16" height="30" rx="7" fill="#2450B2"/></g><g stroke="#1E2A44" stroke-width="4" stroke-linejoin="round"><rect x="400" y="214" width="70" height="12" rx="3" fill="#C98A4B"/><path d="M410 226 L410 298 M460 226 L460 298" stroke-width="7"/><path d="M412 214 l0 -24 l22 6 l22 -6 l0 24 l-22 6z" fill="#7CE38B"/><path d="M434 196 L434 220" stroke-width="3"/></g></svg></li>
+<li><h4><span class="strip__num" aria-hidden="true">4</span>Semua berhak rasa selamat</h4>
+<p class="bubble" style="--ekor: 40%">Kaunselor sedia bantu kita semua!</p>
+<svg viewBox="165 46 330 264" role="img" aria-label="Tiga murid gembira, seorang memakai alat bantu dengar dan seorang berkerusi roda"><path d="M-400 300 L900 300" stroke="#1E2A44" stroke-width="4"/><g transform="translate(250,300) scale(0.82,0.82)" stroke="#1E2A44" stroke-width="4.878048780487805" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-50 -176" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-50 -176" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-50" cy="-176" r="8" fill="#F2C29B"/><path d="M26 -110 L50 -176" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L50 -176" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="50" cy="-176" r="8" fill="#F2C29B"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><circle cx="0" cy="-150" r="31" fill="#F2C29B"/><path d="M-32 -152 Q-34 -188 0 -186 Q34 -188 32 -152 Q20 -168 4 -164 Q-14 -172 -32 -152 Z" fill="#1E2A44"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/></g><g transform="translate(250,300) scale(0.82,0.82)" stroke="#1E2A44" stroke-width="4.878048780487805" stroke-linejoin="round" stroke-linecap="round"><path d="M30 -158 q10 4 8 16 q-2 8 -8 8" fill="none" stroke="#FF7A1A" stroke-width="6"/></g><g transform="translate(345,300) scale(0.82,0.82)" stroke="#1E2A44" stroke-width="4.878048780487805" stroke-linejoin="round" stroke-linecap="round"><path d="M-30 -66 L-40 -150" stroke-width="9"/><rect x="-34" y="-74" width="66" height="10" rx="4" fill="#5A6070"/><rect x="-14" y="-80" width="56" height="20" rx="8" fill="#1F7A5E"/><rect x="26" y="-66" width="18" height="52" rx="6" fill="#1F7A5E"/><ellipse cx="42" cy="-10" rx="15" ry="7" fill="#1E2A44"/><rect x="-28" y="-134" width="56" height="62" rx="16" fill="#FFFFFF"/><g transform="translate(0,-12)"><path d="M-34 -150 Q-38 -95 -26 -88 L26 -88 Q38 -95 34 -150 Z" fill="#3B2314"/><circle cx="0" cy="-150" r="31" fill="#8D5A3B"/><path d="M-33 -146 Q-36 -190 0 -188 Q36 -190 33 -146 Q18 -172 -6 -166 Q-20 -164 -33 -146 Z" fill="#3B2314"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/></g><circle cx="-8" cy="-40" r="40" fill="none" stroke-width="7"/><circle cx="-8" cy="-40" r="30" fill="none" stroke-width="3"/><path d="M-8 -70 L-8 -10 M-38 -40 L22 -40" stroke-width="3"/><circle cx="-8" cy="-40" r="6" fill="#5A6070"/><circle cx="52" cy="-9" r="9" fill="#5A6070"/><path d="M40 -60 L52 -18" stroke-width="5"/><path d="M24 -122 L18 -78" stroke="#1E2A44" stroke-width="18"/><path d="M24 -122 L18 -78" stroke="#FFFFFF" stroke-width="11"/><circle cx="18" cy="-76" r="8" fill="#8D5A3B"/></g><g transform="translate(440,300) scale(0.82,0.82)" stroke="#1E2A44" stroke-width="4.878048780487805" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#1F7A5E"/><path d="M-30 -70 L30 -70 L38 -30 L-38 -30 Z" fill="#1F7A5E"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-50 -176" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-50 -176" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-50" cy="-176" r="8" fill="#C68B59"/><path d="M26 -110 L50 -176" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L50 -176" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="50" cy="-176" r="8" fill="#C68B59"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><path d="M-40 -150 Q-40 -196 0 -196 Q40 -196 40 -150 L46 -108 Q0 -96 -46 -108 Z" fill="#E8EEF9"/><circle cx="0" cy="-148" r="24" fill="#C68B59"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/></g><g fill="#FFD23F" stroke="#1E2A44" stroke-width="3"><path d="M200 70 l6 14 14 2 -10 10 3 14 -13 -7 -13 7 3 -14 -10 -10 14 -2z"/><path d="M400 60 l5 11 12 2 -9 8 2 12 -10 -6 -11 6 2 -12 -9 -8 12 -2z"/></g></svg></li>
+</ol>
+<div class="cerita__tutup"><p>Susah mendengar atau bercakap? Pilih chat atau e-mel. Mahu guru PPKI atau ibu bapa menemani? Maklumkan dalam borang tempahan.</p>
+<a class="btn btn--secondary" href="#tempah">Tempah janji temu <span class="icon icon--arrow" aria-hidden="true"></span></a></div>
+</div>
+<div class="tabs__panel cerita" role="tabpanel" id="cerita-kempen" aria-labelledby="tab-kempen" tabindex="0" hidden>
+<div><h3>Infografik kempen</h3>
+<p>Semua tentang Program Remaja Peduli, Sekolah Selamat.</p></div>
+<ol class="komik komik--info">
+<li><h4><span class="strip__num" aria-hidden="true">1</span>Kenapa kempen ini</h4><p>Buli dalam kalangan pelajar sekolah menengah semakin serius. Mangsa sering diam kerana takut, malu atau tak tahu cara minta bantuan.</p><p>Kami pilih <b>pencegahan</b>: bertindak sebelum buli jadi lebih serius. E-kaunseling mudah dicapai, sulit dan dekat dengan remaja.</p></li>
+<li><h4><span class="strip__num" aria-hidden="true">2</span>Konsep program</h4><p><b>Program Remaja Peduli, Sekolah Selamat</b> untuk murid Tingkatan 1 hingga 3 (13 hingga 15 tahun), termasuk murid PPKI.</p><ul><li>Kenal bentuk dan kesan buli</li><li>Galakkan mangsa dan pemerhati bersuara awal</li><li>Kenalkan e-kaunseling sebagai saluran selamat</li><li>Kurangkan rasa malu untuk dapatkan kaunseling</li></ul></li>
+<li><h4><span class="strip__num" aria-hidden="true">3</span>Bahan dan medium</h4><p class="kad-info__lencana"><span class="badge">Poster</span><span class="badge">TikTok</span><span class="badge">Instagram</span><span class="badge">Threads</span></p><ul><li><b>Minggu 1, kesedaran:</b> poster dan slogan</li><li><b>Minggu 2, pendidikan:</b> jenis buli, peranan pemerhati dan kesan</li><li><b>Minggu 3, tindakan:</b> cara guna e-kaunseling dan kod QR</li></ul></li>
+<li><h4><span class="strip__num" aria-hidden="true">4</span>Mesej kami</h4><p class="bubble">Sahabat sejati tak membuli, sahabat sejati melindungi.</p><p>Mesej positif, tidak menstigma mangsa, pembuli atau pemerhati.</p><p>Langkahnya mudah: imbas kod QR, isi borang, kaunselor hubungi, sesi bermula.</p></li>
+<li><h4><span class="strip__num" aria-hidden="true">5</span>Cara dapatkan sesi</h4><p class="kad-info__lencana"><span class="badge">Chat</span><span class="badge">Audio</span><span class="badge">Video call</span><span class="badge">E-mel</span></p><ul><li>Sesi langsung, atau mesej dan e-mel yang dibalas kemudian</li><li><b>Waktu:</b> 8 pagi hingga 5 petang</li><li><b>Untuk:</b> murid Tingkatan 1 hingga 3 sekolah terlibat</li><li><b>Bayaran:</b> percuma</li></ul></li>
+<li><h4><span class="strip__num" aria-hidden="true">6</span>Siapa kami</h4><ul><li><b>Siapa:</b> kaunselor pelatih UMT, diselia oleh Dr. Hazaila Hassan</li><li><b>Kami bantu:</b> isu buli, emosi, hubungan rakan sebaya dan penyesuaian sekolah</li><li><b>Had kami:</b> bukan rawatan perubatan atau kecemasan. Kes berat dirujuk kepada pakar.</li></ul></li>
+<li><h4><span class="strip__num" aria-hidden="true">7</span>Etika dan privasi</h4><ul><li>Identiti mangsa tidak dipaparkan, tiada visual ganas</li><li>Sesi sulit, kecuali jika ada risiko bahaya</li><li>Perlu persetujuan awak dan ibu bapa atau penjaga</li><li>Hanya data yang perlu diminta (PDPA 2010)</li><li>Kontras jelas dan mesra murid PPKI</li><li>Jika talian terputus: telefon, jadual semula atau sesi bersemuka</li><li>Bahan disemak pensyarah sebelum dimuat naik</li></ul></li>
+<li><h4><span class="strip__num" aria-hidden="true">8</span>Krisis dan rujukan</h4><p><b>E-kaunseling bukan perkhidmatan kecemasan</b> dan tidak sesuai untuk semua keadaan.</p><div class="row"><a class="btn btn--danger btn--sm" href="tel:999"><span class="icon icon--phone" aria-hidden="true"></span>Kecemasan 999</a><a class="btn btn--secondary btn--sm" href="tel:15999"><span class="icon icon--phone" aria-hidden="true"></span>Talian Kasih 15999</a></div><p>Risiko serius dirujuk segera kepada pihak sekolah, ibu bapa dan agensi berkaitan.</p></li>
+<li><h4><span class="strip__num" aria-hidden="true">9</span>Kempen berterusan</h4><ul><li>Guna aplikasi percuma dan media sosial sedia ada</li><li>Poster bercetak untuk pelajar tanpa akaun media sosial</li><li>Diulang setiap sesi, dibantu duta rakan sebaya</li><li>Dinilai melalui imbasan QR, janji temu dan borang maklum balas</li></ul></li>
+</ol>
+<div class="cerita__tutup"><p>Nak bercakap dengan seseorang? Pilih masa yang sesuai untuk awak.</p>
+<a class="btn btn--secondary" href="#tempah">Tempah janji temu <span class="icon icon--arrow" aria-hidden="true"></span></a></div>
+</div>
+</div>
+</div>
 </section>
-</div>
 
-<style>
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin:18px 0 40px}
-.step{padding:16px 18px;color:#1B1B1F}
-.step .n{width:46px;height:46px;border-radius:50%;background:var(--y);border:3px solid #1B1B1F;display:flex;align-items:center;justify-content:center;font:400 26px Bangers,Impact,sans-serif;margin-bottom:8px}
-.step h3{font-size:26px;margin-bottom:4px}
-.sec-t{font-size:clamp(34px,5vw,48px)}
-</style>
-<div class="wrap" id="cara">
-<h2 class="sec-t">Macam mana ia berfungsi</h2>
-<div class="steps">
-<div class="box step" style="background:#FFF0A8"><div class="n">1</div><h3>Isi borang</h3>Pilih topik, mod sesi dan masa yang sesuai.</div>
-<div class="box step" style="background:#FFE3D3"><div class="n">2</div><h3>Dapat nombor rujukan</h3>Simpan nombor ini untuk semakan.</div>
-<div class="box step" style="background:#E2F6E9"><div class="n">3</div><h3>Kaunselor hubungi</h3>Kaunselor sahkan janji temu melalui cara hubungan pilihan awak.</div>
-<div class="box step" style="background:#E4E2F5"><div class="n">4</div><h3>Sesi bermula</h3>Bercerita melalui chat, audio, video call atau e-mel.</div>
+<section id="cara">
+<div class="container">
+<h2>Macam mana ia berfungsi</h2>
+<ol class="strip">
+<li><span class="strip__num" aria-hidden="true">1</span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#borang"></use></svg><h3>Isi borang</h3><p>Pilih topik, mod sesi dan masa yang sesuai.</p></li>
+<li><span class="strip__num" aria-hidden="true">2</span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#rujukan"></use></svg><h3>Dapat nombor rujukan</h3><p>Simpan nombor ini untuk semakan.</p></li>
+<li><span class="strip__num" aria-hidden="true">3</span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#hubungi"></use></svg><h3>Kaunselor hubungi</h3><p>Kaunselor sahkan janji temu melalui cara hubungan pilihan awak.</p></li>
+<li><span class="strip__num" aria-hidden="true">4</span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#sesi"></use></svg><h3>Sesi bermula</h3><p>Bercerita melalui chat, audio, video call atau e-mel.</p></li>
+</ol>
 </div>
-</div>
+</section>
 
-<style>
-#tempah form{padding:22px;display:flex;flex-direction:column;gap:26px}
-fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-legend{font:400 30px/1.1 Bangers,Impact,sans-serif;letter-spacing:1px;padding:0;margin-bottom:6px;display:flex;align-items:center;gap:10px}
-legend i{font-style:normal;width:40px;height:40px;flex:none;border-radius:50%;background:var(--y);color:#1B1B1F;border:3px solid #1B1B1F;display:inline-flex;align-items:center;justify-content:center;font-size:22px}
-label{font-weight:800}
-.hint{font-weight:600;font-size:15px;opacity:.85;margin:0}
-input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;min-height:48px;font:600 16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:3px solid var(--line);border-radius:12px;padding:10px 12px}
-textarea{min-height:90px;resize:vertical}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
-.field{display:flex;flex-direction:column;gap:6px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips label,.modes label,.slots label{position:relative;cursor:pointer}
-.chips input,.modes input,.slots input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.chips span{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:3px solid var(--line);border-radius:999px;background:var(--card)}
-.chips input:checked+span,.slots input:checked+span{background:var(--y);color:#1B1B1F;border-color:#1B1B1F;box-shadow:3px 3px 0 #1B1B1F}
-.chips input:focus-visible+span,.modes input:focus-visible+span,.slots input:focus-visible+span{outline:4px solid var(--b);outline-offset:3px}
-.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
-.modes span{display:flex;flex-direction:column;gap:4px;height:100%;padding:12px 14px;border:3px solid var(--line);border-radius:14px;background:var(--card)}
-.modes b{font:400 24px Bangers,Impact,sans-serif;letter-spacing:1px;display:flex;align-items:center;gap:8px}
-.modes small{font-size:14px;font-weight:600}
-.modes input:checked+span{background:#DCEBFF;color:#1B1B1F;border-color:#1B1B1F;box-shadow:4px 4px 0 #1B1B1F}
-.slots{display:flex;flex-wrap:wrap;gap:8px}
-.slots span{display:inline-flex;align-items:center;justify-content:center;min-width:86px;min-height:44px;padding:4px 10px;border:3px solid var(--line);border-radius:12px;background:var(--card);font-weight:800}
-.slots input:disabled+span{opacity:.35;text-decoration:line-through;cursor:not-allowed}
-.check{display:flex;gap:12px;align-items:flex-start;font-weight:700}
-.check input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--b)}
-.err{color:#D6342C;font-weight:800;min-height:1.2em;margin:0}
-.ppki{background:light-dark(#E2F6E9,#1F3A2C);border:3px dashed var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
-</style>
-<div class="wrap" id="tempah" style="margin-bottom:40px">
-<h2 class="sec-t" style="margin-bottom:14px">Tempah janji temu</h2>
-<form class="box" id="f" novalidate>
+<section id="tempah">
+<div class="container">
+<h2>Tempah janji temu</h2>
+<form id="f" data-stepper="Tempahan belum dihantar. Muat semula laman dan cuba lagi." autocomplete="off" novalidate>
+<ol class="progress" aria-label="Langkah tempahan">
+<li><span>Topik</span></li>
+<li><span>Mod sesi</span></li>
+<li><span>Masa</span></li>
+<li><span>Tentang awak</span></li>
+<li><span>Hubungi</span></li>
+<li><span>Semak</span></li>
+</ol>
 
-<fieldset>
-<legend><i>1</i>Tentang awak</legend>
-<div class="row">
-<div class="field"><label for="nama">Nama atau nama panggilan</label><input type="text" id="nama" maxlength="80" name="nama" autocomplete="off" required></div>
-<div class="field"><label for="ting">Tingkatan</label><select id="ting" name="ting" required><option value="">Pilih</option><option>Tingkatan 1</option><option>Tingkatan 2</option><option>Tingkatan 3</option></select></div>
-<div class="field"><label for="kelas">Kelas</label><input type="text" id="kelas" maxlength="40" name="kelas" autocomplete="off"></div>
-</div>
-<div class="ppki">
-<label class="check"><input type="checkbox" id="sokong"> Saya murid PPKI atau perlukan sokongan tambahan</label>
-<div class="field" id="sokongBox" hidden><label for="sokongNota">Sokongan yang awak perlukan</label><p class="hint">Contoh: guru PPKI atau ibu bapa menemani, sesi lebih pendek, bahasa mudah.</p><textarea id="sokongNota" maxlength="500"></textarea></div>
+<div class="step" data-step>
+<h3 tabindex="-1">Apa yang awak nak bincang?</h3>
+<fieldset class="field" data-error="Pilih sekurang-kurangnya satu topik.">
+<legend class="visually-hidden">Apa yang awak nak bincang?</legend>
+<p class="field__hint">Pilih satu atau lebih. Tak perlu terangkan panjang, kaunselor akan dengar dulu.</p>
+<div class="choices" id="topik">
+<label class="choice"><input type="checkbox" id="t1" name="topik" value="Saya dibuli"><span><b>Saya dibuli</b></span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#dibuli"></use></svg></label>
+<label class="choice"><input type="checkbox" id="t2" name="topik" value="Nampak kawan dibuli"><span><b>Nampak kawan dibuli</b></span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#nampak"></use></svg></label>
+<label class="choice"><input type="checkbox" id="t3" name="topik" value="Pernah membuli dan nak berubah"><span><b>Pernah membuli dan nak berubah</b></span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#berubah"></use></svg></label>
+<label class="choice"><input type="checkbox" id="t4" name="topik" value="Buli siber"><span><b>Buli siber</b></span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#siber"></use></svg></label>
+<label class="choice"><input type="checkbox" id="t5" name="topik" value="Stres atau emosi"><span><b>Stres atau emosi</b></span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#stres"></use></svg></label>
+<label class="choice"><input type="checkbox" id="t6" name="topik" value="Lain-lain"><span><b>Lain-lain</b></span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#lain"></use></svg></label>
 </div>
 </fieldset>
-
-<fieldset>
-<legend><i>2</i>Apa yang awak nak bincang?</legend>
-<p class="hint">Pilih satu atau lebih. Tak perlu terangkan panjang, kaunselor akan dengar dulu.</p>
-<div class="chips" id="topik">
-<label><input type="checkbox" id="t1" value="Saya dibuli"><span>Saya dibuli</span></label>
-<label><input type="checkbox" id="t2" value="Nampak kawan dibuli"><span>Nampak kawan dibuli</span></label>
-<label><input type="checkbox" id="t3" value="Pernah membuli dan nak berubah"><span>Pernah membuli dan nak berubah</span></label>
-<label><input type="checkbox" id="t4" value="Buli siber"><span>Buli siber</span></label>
-<label><input type="checkbox" id="t5" value="Stres atau emosi"><span>Stres atau emosi</span></label>
-<label><input type="checkbox" id="t6" value="Lain-lain"><span>Lain-lain</span></label>
+<div class="field">
+<label class="field__label" for="nota">Nota ringkas <span class="field__optional">(pilihan)</span></label>
+<textarea class="input" id="nota" name="nota" maxlength="1000" aria-describedby="nota-kira"></textarea>
+<p class="field__count" id="nota-kira" data-count="nota"></p>
 </div>
-<div class="field"><label for="nota">Nota ringkas (pilihan)</label><textarea id="nota" maxlength="1000"></textarea></div>
-<p class="err" id="eTopik"></p>
-</fieldset>
-
-<fieldset>
-<legend><i>3</i>Pilih mod sesi</legend>
-<div class="modes">
-<label><input type="radio" name="mod" id="m1" value="Chat"><span><b>Chat</b><small>Taip mesej secara langsung. Sesuai jika susah mendengar atau bercakap.</small></span></label>
-<label><input type="radio" name="mod" id="m2" value="Panggilan audio"><span><b>Audio</b><small>Bercakap melalui panggilan suara.</small></span></label>
-<label><input type="radio" name="mod" id="m3" value="Video call"><span><b>Video call</b><small>Bersemuka secara maya dengan kaunselor.</small></span></label>
-<label><input type="radio" name="mod" id="m4" value="E-mel"><span><b>E-mel</b><small>Tulis bila-bila masa, kaunselor balas kemudian.</small></span></label>
+<div class="step__actions">
+<button class="btn btn--primary" type="submit">Seterusnya <span class="icon icon--arrow" aria-hidden="true"></span></button>
 </div>
-<p class="err" id="eMod"></p>
-</fieldset>
-
-<fieldset id="fsMasa">
-<legend><i>4</i>Tarikh &amp; masa</legend>
-<div class="field" style="max-width:320px"><label for="tarikh">Tarikh (Isnin hingga Jumaat)</label><input type="date" id="tarikh"></div>
-<p class="hint">Waktu operasi: 8 pagi hingga 5 petang.</p>
-<div class="slots" id="slots"></div>
-<p class="err" id="eMasa"></p>
-</fieldset>
-
-<fieldset>
-<legend><i>5</i>Cara kaunselor hubungi awak</legend>
-<div class="row">
-<div class="field"><label for="emel">E-mel sekolah</label><input type="email" id="emel" maxlength="120" autocomplete="off"></div>
-<div class="field"><label for="tel">No. telefon (awak atau penjaga)</label><input type="tel" id="tel" maxlength="25" autocomplete="off"></div>
 </div>
-<p class="err" id="eHub"></p>
-</fieldset>
 
-<fieldset>
-<legend><i>6</i>Persetujuan</legend>
-<label class="check"><input type="checkbox" id="c1"> Saya faham sesi ini sulit. Kaunselor hanya akan maklumkan pihak sekolah atau penjaga jika ada risiko saya atau orang lain dicederakan.</label>
-<label class="check"><input type="checkbox" id="c2"> Ibu bapa atau penjaga saya tahu dan bersetuju saya mendapatkan e-kaunseling.</label>
-<label class="check"><input type="checkbox" id="c3"> Saya faham e-kaunseling bukan perkhidmatan kecemasan.</label>
-<p class="err" id="eSetuju"></p>
+<div class="step" data-step hidden>
+<h3 tabindex="-1">Pilih mod sesi</h3>
+<fieldset class="field" data-error="Pilih satu mod sesi.">
+<legend class="visually-hidden">Pilih mod sesi</legend>
+<div class="choices">
+<label class="choice"><input type="radio" name="mod" id="m1" value="Chat"><span><b>Chat</b><small>Taip mesej secara langsung. Sesuai jika susah mendengar atau bercakap.</small></span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#chat"></use></svg></label>
+<label class="choice"><input type="radio" name="mod" id="m2" value="Panggilan audio"><span><b>Audio</b><small>Bercakap melalui panggilan suara.</small></span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#audio"></use></svg></label>
+<label class="choice"><input type="radio" name="mod" id="m3" value="Video call"><span><b>Video call</b><small>Bersemuka secara maya dengan kaunselor.</small></span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#video"></use></svg></label>
+<label class="choice"><input type="radio" name="mod" id="m4" value="E-mel"><span><b>E-mel</b><small>Tulis bila-bila masa, kaunselor balas kemudian.</small></span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#emel"></use></svg></label>
+</div>
 </fieldset>
+<div class="step__actions">
+<button class="btn btn--primary" type="submit">Seterusnya <span class="icon icon--arrow" aria-hidden="true"></span></button>
+<button class="btn btn--quiet" type="button" data-back>Kembali</button>
+</div>
+</div>
 
-<div><button class="btn" type="submit" id="hantar" style="font-size:28px">Hantar tempahan</button><p class="err" id="eHantar" role="alert" style="margin-top:12px"></p></div>
+<div class="step" data-step hidden id="fsMasa">
+<h3 tabindex="-1">Tarikh &amp; masa</h3>
+<fieldset class="field">
+<legend class="field__label">Pilih hari</legend>
+<p class="field__error" id="eMasa" role="alert" hidden><span class="icon icon--alert" aria-hidden="true"></span><span></span></p>
+<input type="hidden" id="tarikh" name="tarikh">
+<div class="days" id="hari"></div>
+</fieldset>
+<fieldset class="field" id="fsSlot" data-error="Pilih satu masa.">
+<legend class="field__label">Masa</legend>
+<p class="field__hint">Waktu operasi: 8 pagi hingga 5 petang.</p>
+<ul class="petunjuk" aria-label="Petunjuk warna">
+<li><span class="petunjuk__kotak" aria-hidden="true"></span>Kosong</li>
+<li><span class="petunjuk__kotak petunjuk__kotak--pilih" aria-hidden="true"></span>Pilihan awak</li>
+<li><span class="petunjuk__kotak petunjuk__kotak--ditempah" aria-hidden="true"></span>Tidak boleh dipilih</li>
+</ul>
+<div class="choices kerusi" id="slots"></div>
+</fieldset>
+<div class="step__actions">
+<button class="btn btn--primary" type="submit">Seterusnya <span class="icon icon--arrow" aria-hidden="true"></span></button>
+<button class="btn btn--quiet" type="button" data-back>Kembali</button>
+</div>
+</div>
+
+<div class="step" data-step hidden>
+<h3 tabindex="-1">Tentang awak</h3>
+<div class="field" data-error="Isi nama atau nama panggilan.">
+<label class="field__label" for="nama">Nama atau nama panggilan</label>
+<input class="input" type="text" id="nama" name="nama" maxlength="80" enterkeyhint="next" required>
+</div>
+<div class="field" data-error="Pilih tingkatan.">
+<label class="field__label" for="ting">Tingkatan</label>
+<span class="select">
+<select class="input" id="ting" name="ting" required><option value="">Pilih</option><option>Tingkatan 1</option><option>Tingkatan 2</option><option>Tingkatan 3</option></select>
+<span class="icon icon--chevron" aria-hidden="true"></span>
+</span>
+</div>
+<div class="field">
+<label class="field__label" for="kelas">Kelas</label>
+<input class="input" type="text" id="kelas" name="kelas" maxlength="40" enterkeyhint="next">
+</div>
+<label class="check"><input type="checkbox" id="sokong" name="sokong" value="Ya"><span>Saya murid PPKI atau perlukan sokongan tambahan</span></label>
+<div class="field" id="sokongBox" data-show-when="sokong=Ya" hidden>
+<label class="field__label" for="sokongNota">Sokongan yang awak perlukan</label>
+<p class="field__hint" id="sokong-hint">Contoh: guru PPKI atau ibu bapa menemani, sesi lebih pendek, bahasa mudah.</p>
+<textarea class="input" id="sokongNota" name="sokongNota" maxlength="500" aria-describedby="sokong-hint"></textarea>
+</div>
+<div class="step__actions">
+<button class="btn btn--primary" type="submit">Seterusnya <span class="icon icon--arrow" aria-hidden="true"></span></button>
+<button class="btn btn--quiet" type="button" data-back>Kembali</button>
+</div>
+</div>
+
+<div class="step" data-step hidden>
+<h3 tabindex="-1">Cara kaunselor hubungi awak</h3>
+<div class="field" id="fEmel" data-error="Isi e-mel atau nombor telefon." data-error-format="E-mel belum lengkap. Contoh: nama@contoh.com">
+<label class="field__label" for="emel">E-mel sekolah</label>
+<input class="input" type="email" id="emel" name="emel" maxlength="120" inputmode="email" autocapitalize="none" enterkeyhint="next">
+</div>
+<div class="field">
+<label class="field__label" for="tel">No. telefon (awak atau penjaga)</label>
+<input class="input" type="tel" id="tel" name="tel" maxlength="25" inputmode="tel" enterkeyhint="next">
+</div>
+<div class="step__actions">
+<button class="btn btn--primary" type="submit">Seterusnya <span class="icon icon--arrow" aria-hidden="true"></span></button>
+<button class="btn btn--quiet" type="button" data-back>Kembali</button>
+</div>
+</div>
+
+<div class="step" data-step hidden>
+<h3 tabindex="-1">Semak sebelum hantar</h3>
+<dl class="summary">
+<div><dt>Topik</dt><dd data-review="topik"></dd><dd><button class="btn btn--quiet btn--sm" type="button" data-edit="0">Ubah<span class="visually-hidden"> topik</span></button></dd></div>
+<div><dt>Nota</dt><dd data-review="nota"></dd><dd><button class="btn btn--quiet btn--sm" type="button" data-edit="0">Ubah<span class="visually-hidden"> nota</span></button></dd></div>
+<div><dt>Mod</dt><dd data-review="mod"></dd><dd><button class="btn btn--quiet btn--sm" type="button" data-edit="1">Ubah<span class="visually-hidden"> mod</span></button></dd></div>
+<div><dt>Masa</dt><dd data-review="slot" id="semakMasa"></dd><dd><button class="btn btn--quiet btn--sm" type="button" data-edit="2">Ubah<span class="visually-hidden"> masa</span></button></dd></div>
+<div><dt>Nama</dt><dd data-review="nama"></dd><dd><button class="btn btn--quiet btn--sm" type="button" data-edit="3">Ubah<span class="visually-hidden"> nama</span></button></dd></div>
+<div><dt>Tingkatan</dt><dd data-review="ting"></dd><dd><button class="btn btn--quiet btn--sm" type="button" data-edit="3">Ubah<span class="visually-hidden"> tingkatan</span></button></dd></div>
+<div><dt>Kelas</dt><dd data-review="kelas"></dd><dd><button class="btn btn--quiet btn--sm" type="button" data-edit="3">Ubah<span class="visually-hidden"> kelas</span></button></dd></div>
+<div><dt>Sokongan</dt><dd data-review="sokong" id="semakSokong"></dd><dd><button class="btn btn--quiet btn--sm" type="button" data-edit="3">Ubah<span class="visually-hidden"> sokongan</span></button></dd></div>
+<div><dt>E-mel</dt><dd data-review="emel"></dd><dd><button class="btn btn--quiet btn--sm" type="button" data-edit="4">Ubah<span class="visually-hidden"> e-mel</span></button></dd></div>
+<div><dt>Telefon</dt><dd data-review="tel"></dd><dd><button class="btn btn--quiet btn--sm" type="button" data-edit="4">Ubah<span class="visually-hidden"> telefon</span></button></dd></div>
+</dl>
+<fieldset class="field">
+<legend class="field__label">Persetujuan</legend>
+<div class="field" data-error="Tandakan kotak ini untuk teruskan."><label class="check"><input type="checkbox" id="c1"><span>Saya faham sesi ini sulit. Kaunselor hanya akan maklumkan pihak sekolah atau penjaga jika ada risiko saya atau orang lain dicederakan.</span></label></div>
+<div class="field" data-error="Tandakan kotak ini untuk teruskan."><label class="check"><input type="checkbox" id="c2"><span>Ibu bapa atau penjaga saya tahu dan bersetuju saya mendapatkan e-kaunseling.</span></label></div>
+<div class="field" data-error="Tandakan kotak ini untuk teruskan."><label class="check"><input type="checkbox" id="c3"><span>Saya faham e-kaunseling bukan perkhidmatan kecemasan.</span></label></div>
+</fieldset>
+<div role="alert">
+<div class="alert alert--danger" id="ralat" hidden>
+<span class="icon icon--alert" aria-hidden="true"></span>
+<div class="alert__body">
+<p class="alert__title" id="eHantar"></p>
+<button class="btn btn--secondary btn--sm" type="button" id="tukarMasa" data-edit="2">Pilih masa lain</button>
+</div>
+</div>
+</div>
+<div class="step__actions">
+<button class="btn btn--primary" type="submit" id="hantar">Hantar tempahan</button>
+<button class="btn btn--quiet" type="button" data-back>Kembali</button>
+</div>
+</div>
 </form>
+<aside class="help-bar" aria-label="Bantuan segera">
+<p><b>Dalam bahaya sekarang?</b> E-kaunseling bukan perkhidmatan kecemasan.</p>
+<a class="btn btn--danger btn--sm" href="tel:999"><span class="icon icon--phone" aria-hidden="true"></span>Telefon 999</a>
+</aside>
 </div>
-
-<style>
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px;margin:16px 0 14px}
-.kc{padding:16px 12px;text-align:center;color:#1B1B1F}
-.kc .av{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;border:3px solid #1B1B1F;background:#fff;display:flex;align-items:center;justify-content:center;font:400 32px Bangers,Impact,sans-serif}
-.kc h3{font-size:26px}
-.kc p{margin:2px 0 0;font-size:15px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-bottom:40px}
-.sos{background:#FFD9D6;color:#1B1B1F;padding:20px}
-.sos h2{font-size:36px;margin-bottom:8px}
-.nums{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
-.nums div{flex:1 1 140px;background:#fff;border:3px solid #1B1B1F;border-radius:14px;padding:8px;text-align:center}
-.nums b{display:block;font:400 44px/1 Bangers,Impact,sans-serif;color:#D6342C;letter-spacing:1px}
-.faq{padding:20px}
-.faq h2{font-size:36px;margin-bottom:8px}
-details{border-top:3px solid var(--line);padding:10px 0}
-details:first-of-type{border-top:0}
-summary{font-weight:900;cursor:pointer;min-height:44px;display:flex;align-items:center}
-details p{margin:4px 0 0}
-</style>
-<div class="wrap" id="kaunselor" style="margin-bottom:40px">
-<h2 class="sec-t">Kenali kaunselor kami</h2>
-<div class="team">
-<div class="box kc" style="background:#FFF0A8"><div class="av">D</div><h3>Damia</h3><p>Kaunselor pelatih UMT</p></div>
-<div class="box kc" style="background:#FFE3D3"><div class="av">F</div><h3>Fathiah</h3><p>Kaunselor pelatih UMT</p></div>
-<div class="box kc" style="background:#E2F6E9"><div class="av">A</div><h3>Anies Sabryna</h3><p>Kaunselor pelatih UMT</p></div>
-<div class="box kc" style="background:#E4E2F5"><div class="av">F</div><h3>Fariha</h3><p>Kaunselor pelatih UMT</p></div>
-<div class="box kc" style="background:#DCEBFF"><div class="av">A</div><h3>Asilah</h3><p>Kaunselor pelatih UMT</p></div>
-</div>
-<p class="hint" style="font-size:16px">Semua sesi diselia oleh Dr. Hazaila Hassan. Kaunselor pelatih tidak memberi rawatan perubatan atau perkhidmatan kecemasan.</p>
-</div>
-
-<div class="wrap two">
-<section class="box sos" id="kecemasan">
-<h2>Dalam bahaya sekarang?</h2>
-<p style="margin:0">E-kaunseling <b>bukan perkhidmatan kecemasan</b> dan tidak sesuai untuk semua keadaan. Jika awak atau kawan dalam bahaya, hubungi segera atau beritahu guru yang dipercayai.</p>
-<div class="nums"><div><b>999</b>Kecemasan</div><div><b>15999</b>Talian Kasih</div></div>
 </section>
-<section class="box faq" id="soalan">
+
+<section id="kaunselor">
+<div class="container">
+<h2>Kenali kaunselor kami</h2>
+<ul class="card-grid">
+<li class="card"><div class="person"><span class="avatar" aria-hidden="true"><svg viewBox="-56 -206 112 112" width="88" height="88"><rect x="-56" y="-206" width="112" height="112" fill="#E2EEFF"/><g stroke="#1E2A44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="-38" y="-118" width="76" height="62" rx="18" fill="#FFFFFF"/><path d="M-40 -150 Q-40 -196 0 -196 Q40 -196 40 -150 L46 -108 Q0 -96 -46 -108 Z" fill="#FFD23F"/><circle cx="0" cy="-148" r="24" fill="#F2C29B"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-16" cy="-141" r="3.5" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="16" cy="-141" r="3.5" fill="#F39C9C" stroke="none" opacity=".7"/></g></svg></span><div><h3>Damia</h3><p class="muted">Kaunselor pelatih UMT</p></div></div></li>
+<li class="card"><div class="person"><span class="avatar" aria-hidden="true"><svg viewBox="-56 -206 112 112" width="88" height="88"><rect x="-56" y="-206" width="112" height="112" fill="#FFF7E0"/><g stroke="#1E2A44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="-38" y="-118" width="76" height="62" rx="18" fill="#FFFFFF"/><path d="M-40 -150 Q-40 -196 0 -196 Q40 -196 40 -150 L46 -108 Q0 -96 -46 -108 Z" fill="#5B8DEF"/><circle cx="0" cy="-148" r="24" fill="#F2C29B"/><path d="M-14 -148 Q-10 -154 -6 -148 M6 -148 Q10 -154 14 -148" fill="none" stroke-width="3"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-16" cy="-141" r="3.5" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="16" cy="-141" r="3.5" fill="#F39C9C" stroke="none" opacity=".7"/></g></svg></span><div><h3>Fathiah</h3><p class="muted">Kaunselor pelatih UMT</p></div></div></li>
+<li class="card"><div class="person"><span class="avatar" aria-hidden="true"><svg viewBox="-56 -206 112 112" width="88" height="88"><rect x="-56" y="-206" width="112" height="112" fill="#DFF5EA"/><g stroke="#1E2A44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="-38" y="-118" width="76" height="62" rx="18" fill="#FFFFFF"/><path d="M-40 -150 Q-40 -196 0 -196 Q40 -196 40 -150 L46 -108 Q0 -96 -46 -108 Z" fill="#F58E7C"/><circle cx="0" cy="-148" r="24" fill="#F2C29B"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-16" cy="-141" r="3.5" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="16" cy="-141" r="3.5" fill="#F39C9C" stroke="none" opacity=".7"/></g></svg></span><div><h3>Anies Sabryna</h3><p class="muted">Kaunselor pelatih UMT</p></div></div></li>
+<li class="card"><div class="person"><span class="avatar" aria-hidden="true"><svg viewBox="-56 -206 112 112" width="88" height="88"><rect x="-56" y="-206" width="112" height="112" fill="#FFEFEC"/><g stroke="#1E2A44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="-38" y="-118" width="76" height="62" rx="18" fill="#FFFFFF"/><path d="M-40 -150 Q-40 -196 0 -196 Q40 -196 40 -150 L46 -108 Q0 -96 -46 -108 Z" fill="#4DB391"/><circle cx="0" cy="-148" r="24" fill="#F2C29B"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M6 -148 Q10 -154 14 -148" fill="none" stroke-width="3"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-16" cy="-141" r="3.5" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="16" cy="-141" r="3.5" fill="#F39C9C" stroke="none" opacity=".7"/></g></svg></span><div><h3>Fariha</h3><p class="muted">Kaunselor pelatih UMT</p></div></div></li>
+<li class="card"><div class="person"><span class="avatar" aria-hidden="true"><svg viewBox="-56 -206 112 112" width="88" height="88"><rect x="-56" y="-206" width="112" height="112" fill="#E2EEFF"/><g stroke="#1E2A44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="-38" y="-118" width="76" height="62" rx="18" fill="#FFFFFF"/><path d="M-40 -150 Q-40 -196 0 -196 Q40 -196 40 -150 L46 -108 Q0 -96 -46 -108 Z" fill="#B9A3E3"/><circle cx="0" cy="-148" r="24" fill="#F2C29B"/><path d="M-14 -148 Q-10 -154 -6 -148 M6 -148 Q10 -154 14 -148" fill="none" stroke-width="3"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-16" cy="-141" r="3.5" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="16" cy="-141" r="3.5" fill="#F39C9C" stroke="none" opacity=".7"/></g></svg></span><div><h3>Asilah</h3><p class="muted">Kaunselor pelatih UMT</p></div></div></li>
+</ul>
+<p>Semua sesi diselia oleh Dr. Hazaila Hassan. Kaunselor pelatih tidak memberi rawatan perubatan atau perkhidmatan kecemasan.</p>
+</div>
+</section>
+
+<section id="soalan">
+<div class="container">
 <h2>Soalan lazim</h2>
-<details><summary>Adakah cerita saya akan dirahsiakan?</summary><p>Ya. Kaunselor menjaga kerahsiaan, kecuali jika ada risiko awak atau orang lain dicederakan. Dalam keadaan itu, pihak sekolah dan penjaga akan dimaklumkan untuk keselamatan awak.</p></details>
-<details><summary>Siapa kaunselor saya?</summary><p>Sesi dikendalikan oleh kaunselor pelatih Universiti Malaysia Terengganu (UMT): Damia, Fathiah, Anies Sabryna, Fariha dan Asilah. Mereka bekerja di bawah penyeliaan Dr. Hazaila Hassan. Kes yang memerlukan bantuan lanjut akan dirujuk kepada kaunselor berdaftar atau pakar.</p></details>
-<details><summary>Kena bayar ke?</summary><p>Tidak. Perkhidmatan ini percuma untuk pelajar Tingkatan 1 hingga 3.</p></details>
-<details><summary>Kalau internet terputus masa sesi?</summary><p>Kaunselor akan sambung melalui panggilan telefon, jadualkan semula, atau ajak awak ke bilik kaunseling sekolah.</p></details>
-<details><summary>Saya pernah membuli. Boleh ke saya tempah?</summary><p>Boleh. Kaunselor sedia membantu sesiapa sahaja yang mahu berubah, tanpa menghukum.</p></details>
-</section>
+<div class="faq">
+<details><summary>Adakah cerita saya akan dirahsiakan?<span class="icon icon--chevron" aria-hidden="true"></span></summary><p>Ya. Kaunselor menjaga kerahsiaan, kecuali jika ada risiko awak atau orang lain dicederakan. Dalam keadaan itu, pihak sekolah dan penjaga akan dimaklumkan untuk keselamatan awak.</p></details>
+<details><summary>Siapa kaunselor saya?<span class="icon icon--chevron" aria-hidden="true"></span></summary><p>Sesi dikendalikan oleh kaunselor pelatih Universiti Malaysia Terengganu (UMT): Damia, Fathiah, Anies Sabryna, Fariha dan Asilah. Mereka bekerja di bawah penyeliaan Dr. Hazaila Hassan. Kes yang memerlukan bantuan lanjut akan dirujuk kepada kaunselor berdaftar atau pakar.</p></details>
+<details><summary>Kena bayar ke?<span class="icon icon--chevron" aria-hidden="true"></span></summary><p>Tidak. Perkhidmatan ini percuma untuk pelajar Tingkatan 1 hingga 3.</p></details>
+<details><summary>Kalau internet terputus masa sesi?<span class="icon icon--chevron" aria-hidden="true"></span></summary><p>Kaunselor akan sambung melalui panggilan telefon, jadualkan semula, atau ajak awak ke bilik kaunseling sekolah.</p></details>
+<details><summary>Saya pernah membuli. Boleh ke saya tempah?<span class="icon icon--chevron" aria-hidden="true"></span></summary><p>Boleh. Kaunselor sedia membantu sesiapa sahaja yang mahu berubah, tanpa menghukum.</p></details>
 </div>
+</div>
+</section>
 
-<style>
-footer{text-align:center;font-size:14px;padding:10px 18px 30px;opacity:.85}
-dialog{border:4px solid #1B1B1F;border-radius:20px;box-shadow:8px 8px 0 #1B1B1F;background:#FFF4D6;color:#1B1B1F;max-width:min(520px,92vw);padding:22px}
-dialog::backdrop{background:rgba(0,0,0,.55)}
-dialog h2{font-size:40px;text-align:center;color:var(--y);-webkit-text-stroke:2px #1B1B1F;text-shadow:3px 3px 0 #1B1B1F}
-.ref{font:400 34px Bangers,Impact,sans-serif;letter-spacing:2px;text-align:center;background:#fff;border:3px dashed #1B1B1F;border-radius:12px;padding:6px;margin:10px 0}
-#sum{margin:0;padding-left:20px;font-size:16px}
-</style>
-<footer>Bahan tugasan kursus SMK3063 E-Kaunseling sahaja. Bukan laman rasmi UMT atau mana-mana agensi.<br>Kempen #SahabatBukanPembuli</footer>
+<section id="kecemasan">
+<div class="container">
+<div class="emergency">
+<h2>Dalam bahaya sekarang?</h2>
+<p>E-kaunseling <b>bukan perkhidmatan kecemasan</b> dan tidak sesuai untuk semua keadaan. Jika awak atau kawan dalam bahaya, hubungi segera atau beritahu guru yang dipercayai.</p>
+<ul class="hotlines">
+<li><p><b>Kecemasan</b></p><a class="btn btn--danger" href="tel:999"><span class="icon icon--phone" aria-hidden="true"></span>999</a></li>
+<li><p><b>Talian Kasih</b></p><a class="btn btn--secondary" href="tel:15999"><span class="icon icon--phone" aria-hidden="true"></span>15999</a></li>
+</ul>
+</div>
+</div>
+</section>
+<div class="action-bar bar-tempah" id="barTempah" inert>
+<p><b>Nak bercakap?</b></p>
+<a class="btn btn--primary" href="#tempah">Tempah janji temu</a>
+</div>
+</main>
 
-<dialog id="dlg" aria-labelledby="dlgT">
-<svg viewBox="0 60 300 250" aria-hidden="true" style="width:170px;height:auto;display:block;margin:0 auto"><path d="M20 300 L280 300" stroke="#1B1B1F" stroke-width="4"/><g transform="translate(150,300) scale(0.95,0.95)" stroke="#1B1B1F" stroke-width="4.2105263157894735" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#2D4A8A"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#2D4A8A"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1B1B1F"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1B1B1F"/><path d="M-26 -110 L-50 -176" stroke="#1B1B1F" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-50 -176" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-50" cy="-176" r="8" fill="#C68B59"/><path d="M26 -110 L50 -176" stroke="#1B1B1F" stroke-width="18.0" fill="none"/><path d="M26 -110 L50 -176" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="50" cy="-176" r="8" fill="#C68B59"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><circle cx="0" cy="-150" r="31" fill="#C68B59"/><path d="M-32 -152 Q-34 -188 0 -186 Q34 -188 32 -152 Q20 -168 4 -164 Q-14 -172 -32 -152 Z" fill="#1B1B1F"/><circle cx="-10" cy="-150" r="3.5" fill="#1B1B1F" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1B1B1F" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/></g><g fill="#FFD23F" stroke="#1B1B1F" stroke-width="3"><path d="M60 100 l6 14 14 2 -10 10 3 14 -13 -7 -13 7 3 -14 -10 -10 14 -2z"/><path d="M240 90 l5 11 12 2 -9 8 2 12 -10 -6 -11 6 2 -12 -9 -8 12 -2z"/></g></svg>
-<h2 id="dlgT">Tempahan diterima!</h2>
-<p style="text-align:center;margin:6px 0 0">Nombor rujukan awak:</p>
-<div class="ref" id="ref"></div>
-<ul id="sum"></ul>
-<p style="font-size:15px" id="mesej"></p>
-<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" type="button" id="copy">Salin rujukan</button><button class="btn" type="button" id="close" style="background:#fff">Tutup</button></div>
+<footer class="site-footer">
+<div class="container">
+<div>
+<p>Program Remaja Peduli, Sekolah Selamat</p>
+<p class="muted">Bahan tugasan kursus SMK3063 E-Kaunseling sahaja. Bukan laman rasmi UMT atau mana-mana agensi.</p>
+<p class="muted">Kempen #SahabatBukanPembuli</p>
+</div>
+</div>
+</footer>
+
+<dialog class="dialog" id="dlg" aria-labelledby="dlgT">
+<div class="dialog__body">
+<svg viewBox="0 60 300 250" aria-hidden="true" width="170" height="142"><path d="M20 300 L280 300" stroke="#1E2A44" stroke-width="4"/><g transform="translate(150,300) scale(0.95,0.95)" stroke="#1E2A44" stroke-width="4.2105263157894735" stroke-linejoin="round" stroke-linecap="round"><rect x="-22" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><rect x="4" y="-64" width="18" height="58" rx="5" fill="#2450B2"/><ellipse cx="-13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><ellipse cx="13" cy="-4" rx="14" ry="7" fill="#1E2A44"/><path d="M-26 -110 L-50 -176" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M-26 -110 L-50 -176" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="-50" cy="-176" r="8" fill="#C68B59"/><path d="M26 -110 L50 -176" stroke="#1E2A44" stroke-width="18.0" fill="none"/><path d="M26 -110 L50 -176" stroke="#FFFFFF" stroke-width="11" fill="none"/><circle cx="50" cy="-176" r="8" fill="#C68B59"/><rect x="-28" y="-122" width="56" height="62" rx="16" fill="#FFFFFF"/><circle cx="0" cy="-150" r="31" fill="#C68B59"/><path d="M-32 -152 Q-34 -188 0 -186 Q34 -188 32 -152 Q20 -168 4 -164 Q-14 -172 -32 -152 Z" fill="#1E2A44"/><circle cx="-10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><circle cx="10" cy="-150" r="3.5" fill="#1E2A44" stroke="none"/><path d="M-11 -138 Q0 -126 11 -138" fill="#C2413B"/><circle cx="-18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/><circle cx="18" cy="-140" r="4" fill="#F39C9C" stroke="none" opacity=".7"/></g><g fill="#FFD23F" stroke="#1E2A44" stroke-width="3"><path d="M60 100 l6 14 14 2 -10 10 3 14 -13 -7 -13 7 3 -14 -10 -10 14 -2z"/><path d="M240 90 l5 11 12 2 -9 8 2 12 -10 -6 -11 6 2 -12 -9 -8 12 -2z"/></g></svg>
+<h2 id="dlgT" tabindex="-1" autofocus>Tempahan diterima!</h2>
+<div><p>Nombor rujukan awak:</p>
+<h3 id="ref"></h3></div>
+<dl class="summary" id="sum"></dl>
+<p class="muted" id="mesej"></p>
+<div class="row row--stack">
+<button class="btn btn--primary" type="button" id="copy"><span class="icon icon--copy" aria-hidden="true"></span><span id="copyT">Salin rujukan</span></button>
+<button class="btn btn--quiet" type="button" id="close" data-dialog-close>Tutup</button>
+</div>
+</div>
 </dialog>
 
 <script type="module">
-import {firebaseConfig,sudahDiisi} from './firebase-config.js';
+import {firebaseConfig,sudahDiisi,pangkalan,lokal} from './firebase-config.js';
+// Langkah borang, semakan jawapan dan dialog dikendalikan oleh js/main.js
 const $=id=>document.getElementById(id);
-const SLOTS=[['08','8:00 pagi'],['09','9:00 pagi'],['10','10:00 pagi'],['11','11:00 pagi'],['12','12:00 tgh'],['14','2:00 ptg'],['15','3:00 ptg'],['16','4:00 ptg']];
+const SLOTS=[['08','8:00','pagi'],['09','9:00','pagi'],['10','10:00','pagi'],['11','11:00','pagi'],['12','12:00','tgh'],['14','2:00','ptg'],['15','3:00','ptg'],['16','4:00','ptg']];
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
 let fb,db;
-const sedia=sudahDiisi?import('./vendor/firebase.js').then(m=>{fb=m;db=m.getFirestore(m.initializeApp(firebaseConfig))}):Promise.resolve();
+const sedia=sudahDiisi?import(pangkalan).then(m=>{fb=m;db=m.getFirestore(m.initializeApp(firebaseConfig))}):Promise.resolve();
 sedia.catch(()=>{});
 const today=new Date(),first=new Date(today);
 if(first.getHours()>=16)first.setDate(first.getDate()+1);
 while(first.getDay()===0||first.getDay()===6)first.setDate(first.getDate()+1);
 const max=new Date(today);max.setDate(max.getDate()+30);
-$('tarikh').min=ymd(today);$('tarikh').max=ymd(max);$('tarikh').value=ymd(first);
+// Pilihan hari: hanya hari persekolahan dalam masa 30 hari
+let sudahPilih=false;
+for(const d=new Date(first);ymd(d)<=ymd(max);d.setDate(d.getDate()+1)){
+  if(d.getDay()%6===0)continue;
+  const v=ymd(d),l=el('label'),i=el('input'),baki=el('small',' ');
+  l.className='day';i.type='radio';i.name='hari';i.value=v;baki.id='baki-'+v;
+  // click juga berlaku apabila hari yang sama ditekan semula atau dipilih dengan papan kekunci
+  i.addEventListener('click',()=>{sudahPilih=true;$('tarikh').value=v;drawSlots()});
+  l.append(i,el('span',d.toLocaleDateString('ms-MY',{weekday:'long'})),el('b',String(d.getDate())),el('small',d.toLocaleDateString('ms-MY',{month:'short'})),baki);
+  $('hari').append(l);
+}
+const radioHari=v=>document.querySelector('input[name=hari][value="'+v+'"]');
+function setHari(v){$('tarikh').value=v;radioHari(v).checked=true}
+setHari(ymd(first));
+const sudahLepas=(v,j)=>{const n=new Date();return v===ymd(n)&&+j<=n.getHours()};
+function tunjukBaki(v,penuh){
+  const n=SLOTS.filter(([j])=>!penuh.has(j)&&!sudahLepas(v,j)).length;
+  $('baki-'+v).textContent=n?n+' slot':'Penuh';radioHari(v).disabled=!n&&!radioHari(v).checked;return n;
+}
+// Baki slot bagi setiap hari. Jika gagal, borang masih berfungsi tanpa bilangan ini.
+async function kiraBaki(){
+  if(!sudahDiisi)return;
+  try{
+    await sedia;
+    const q=await fb.getDocs(fb.query(fb.collection(db,'slots'),fb.where('tarikh','>=',ymd(first)))),ikut={};
+    q.docs.forEach(x=>{const s=x.data();(ikut[s.tarikh]??=new Set()).add(s.jam)});
+    const hari=[...document.querySelectorAll('input[name=hari]')],ada=hari.filter(i=>tunjukBaki(i.value,ikut[i.value]||new Set()));
+    if(!sudahPilih&&ada.length&&!ada.some(i=>i.checked)){const penuh=$('tarikh').value;setHari(ada[0].value);radioHari(penuh).disabled=true;drawSlots()}
+  }catch(e){console.error(e)}
+}
+const ralatMasa=t=>{$('eMasa').lastElementChild.textContent=t;$('eMasa').hidden=!t};
+const slotDipilih=()=>document.querySelector('input[name=slot]:checked');
+const teksMasa=(tarikh,jam)=>{const s=SLOTS.find(x=>x[0]===jam);return new Date(tarikh+'T00:00').toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'long'})+', '+s[1]+' '+s[2]};
 let giliran=0;
+const slotPenuh=async v=>{await sedia;const q=await fb.getDocs(fb.query(fb.collection(db,'slots'),fb.where('tarikh','==',v)));return new Set(q.docs.map(x=>x.data().jam))};
+// Tanda setiap masa seperti kerusi wayang: kosong, sudah ditempah atau sudah tamat
+function tandaSlot(l,v,penuh){
+  const i=l.querySelector('input'),t=SLOTS.find(s=>s[0]===i.value),ambil=penuh.has(i.value),tutup=ambil||sudahLepas(v,i.value);
+  if(tutup)i.checked=false;
+  i.disabled=tutup;l.querySelector('small').textContent=ambil?'Ditempah':tutup?'Tamat':t[2];
+}
+// Semak semula semasa murid memilih, supaya slot yang baru diambil orang lain terus ditanda
+let menyemak=false;
+async function segarSlot(){
+  const g=giliran,v=$('tarikh').value;
+  if(menyemak||sibuk||!sudahDiisi||document.hidden||$('fsMasa').hidden||!$('slots').querySelector('label')||$('slots').hasAttribute('aria-busy'))return;
+  menyemak=true;
+  try{
+    const penuh=await slotPenuh(v);
+    if(g!==giliran||sibuk)return;
+    const pilih=slotDipilih();
+    $('slots').querySelectorAll('label').forEach(l=>tandaSlot(l,v,penuh));tunjukBaki(v,penuh);
+    if(pilih&&!pilih.checked)ralatMasa('Masa pilihan awak tidak lagi kosong. Sila pilih masa lain.');
+  }catch(e){console.error(e)}finally{menyemak=false}
+}
+setInterval(segarSlot,20000);document.addEventListener('visibilitychange',segarSlot);
+$('slots').addEventListener('change',()=>ralatMasa(''));
 async function drawSlots(){
   const g=++giliran,v=$('tarikh').value,d=v?new Date(v+'T00:00'):null;
-  $('slots').textContent='';$('eMasa').textContent='';
-  if(!d||d.getDay()%6===0||v<ymd(new Date())||v>ymd(max)){$('eMasa').textContent='Sila pilih hari Isnin hingga Jumaat dalam masa 30 hari.';return}
+  // Kekalkan slot lama (tidak aktif) semasa menyemak supaya laman tidak melompat
+  const lama=[...$('slots').querySelectorAll('input')];lama.forEach(i=>{i.checked=false;i.disabled=true});
+  $('slots').removeAttribute('aria-busy');ralatMasa('');$('fsSlot').querySelector('.field__error')?.remove();
+  if(!d||d.getDay()%6===0||v<ymd(new Date())||v>ymd(max)){$('slots').textContent='';ralatMasa('Sila pilih hari lain.');return}
   let penuh=new Set();
   if(sudahDiisi){
-    $('slots').textContent='Menyemak slot...';
+    $('slots').setAttribute('aria-busy','true');if(!lama.length)$('slots').textContent='Menyemak slot...';
     try{
-      await sedia;
-      const q=await fb.getDocs(fb.query(fb.collection(db,'slots'),fb.where('tarikh','==',v)));
-      penuh=new Set(q.docs.map(x=>x.data().jam));
-    }catch(e){console.error(e);if(g===giliran){$('slots').textContent='';$('eMasa').textContent='Slot tidak dapat dimuatkan. Semak internet dan pilih tarikh semula.'}return}
+      penuh=await slotPenuh(v);
+    }catch(e){console.error(e);if(g===giliran){$('slots').removeAttribute('aria-busy');$('slots').textContent='';ralatMasa('Slot tidak dapat dimuatkan. Semak internet dan tekan hari itu semula.')}return}
     if(g!==giliran)return;
+    tunjukBaki(v,penuh);
   }
-  const kini=new Date();
-  $('slots').innerHTML=SLOTS.map(([j,t])=>{
-    const off=penuh.has(j)||(v===ymd(kini)&&+j<=kini.getHours());
-    return `<label><input type="radio" name="slot" id="s${j}" value="${j}"${off?' disabled':''}><span>${t}</span></label>`;
-  }).join('');
+  $('slots').removeAttribute('aria-busy');
+  $('slots').replaceChildren(...SLOTS.map(([j,t,w])=>{
+    const l=el('label'),i=el('input'),s=el('span');
+    l.className='choice';i.type='radio';i.name='slot';i.id='s'+j;i.value=j;
+    s.append(el('b',t),el('small',w));l.append(i,s);tandaSlot(l,v,penuh);return l;
+  }));
 }
-drawSlots();
-$('tarikh').addEventListener('change',drawSlots);
-$('sokong').addEventListener('change',e=>{$('sokongBox').hidden=!e.target.checked});
+drawSlots();kiraBaki();
+// E-mel ATAU telefon sudah memadai
+const mesejHubungi=$('fEmel').dataset.error;
+function semakHubungi(){
+  if(!$('emel').value.trim()&&$('tel').value.trim()){
+    delete $('fEmel').dataset.error;$('fEmel').querySelector('.field__error')?.remove();$('emel').removeAttribute('aria-invalid');
+  }else $('fEmel').dataset.error=mesejHubungi;
+}
+$('tel').addEventListener('input',semakHubungi);
+const langkah=[...document.querySelectorAll('#f [data-step]')];
+// Berjalan sebelum js/main.js: langkah terakhir dihantar ke pangkalan data di sini
+document.addEventListener('submit',e=>{
+  if(e.target!==$('f'))return;
+  const i=langkah.findIndex(s=>!s.hidden);
+  semakHubungi();
+  if(langkah[i].id==='fsMasa'&&!document.querySelector('input[name=slot]')){e.preventDefault();e.stopPropagation();radioHari($('tarikh').value).focus();return}
+  if(i===langkah.length-1){e.preventDefault();e.stopPropagation();hantar(langkah[i])}
+},true);
+// Selepas js/main.js mengisi semakan, tunjuk masa dalam bentuk yang mudah dibaca
+$('f').addEventListener('submit',()=>{const s=slotDipilih();if(s)$('semakMasa').textContent=teksMasa($('tarikh').value,s.value);
+  if($('sokong').checked)$('semakSokong').textContent=$('sokongNota').value.trim()||'Ya';keAtas()});
+// Bar langkah sentiasa kelihatan selepas bertukar langkah
+$('f').addEventListener('click',e=>{if(e.target.closest('[data-back],[data-edit]'))keAtas()});
+let kini=0;
+function keAtas(){const i=langkah.findIndex(s=>!s.hidden);if(i!==kini){$('f').dataset.arah=i>kini?'depan':'belakang';kini=i;$('f').scrollIntoView({block:'start'});segarSlot()}}
+// Beritahu kaunselor melalui e-mel. Tempahan sudah disimpan, jadi kegagalan e-mel tidak mengganggu murid.
+async function maklumkan(id){
+  try{
+    if(lokal)return await fb.simpanEmelUjian(id);
+    const r=await fetch('/api/maklum',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id}),keepalive:true});
+    if(!r.ok)console.error('E-mel makluman gagal',r.status);
+  }catch(e){console.error(e)}
+}
 let sibuk=false;
-$('f').addEventListener('submit',async e=>{
-  e.preventDefault();if(sibuk)return;
-  let ok=true;const set=(id,msg)=>{$(id).textContent=msg;if(msg)ok=false};
-  $('eHantar').textContent='';
+async function hantar(akhir){
+  if(sibuk)return;
+  $('ralat').hidden=true;
+  const salah=validate(akhir);
+  if(salah.length){salah[0].control.focus();return}
+  const slot=slotDipilih();
+  if(!slot){document.querySelector('[data-edit="2"]').click();return}
   const topik=[...document.querySelectorAll('#topik input:checked')].map(i=>i.value);
   const mod=document.querySelector('input[name=mod]:checked');
-  const slot=document.querySelector('input[name=slot]:checked');
-  ['nama','ting'].forEach(id=>{const el=$(id),b=!el.value.trim();el.style.borderColor=b?'#D6342C':'';if(b)ok=false});
-  set('eTopik',topik.length?'':'Pilih sekurang-kurangnya satu topik.');
-  set('eMod',mod?'':'Pilih satu mod sesi.');
-  set('eMasa',slot?'':'Pilih tarikh dan slot masa.');
-  set('eHub',($('emel').value.trim()||$('tel').value.trim())?'':'Isi e-mel atau nombor telefon.');
-  set('eSetuju',($('c1').checked&&$('c2').checked&&$('c3').checked)?'':'Tandakan ketiga-tiga persetujuan.');
-  if(!ok){
-    const bad=['nama','ting'].map($).find(x=>!x.value.trim())||[...document.querySelectorAll('.err')].find(x=>x.textContent);
-    bad.closest('fieldset').scrollIntoView({behavior:'smooth',block:'start'});return;
-  }
   const tarikh=$('tarikh').value,jam=slot.value,id=tarikh+'_'+jam;
   const ref='SBP-'+ymd(new Date()).slice(2).replace(/-/g,'')+'-'+(1000+crypto.getRandomValues(new Uint32Array(1))[0]%9000);
   const sokongan=$('sokong').checked;
   if(sudahDiisi){
-    sibuk=true;$('hantar').disabled=true;$('hantar').textContent='Menghantar...';
+    sibuk=true;const siap=setBusy($('hantar'),'Menghantar...');
     try{
       await sedia;
       // Kedua-dua dokumen disimpan serentak: slot yang sudah diambil akan ditolak oleh firestore.rules
@@ -319,23 +571,49 @@ $('f').addEventListener('submit',async e=>{
         sokongan,sokonganNota:sokongan?$('sokongNota').value.trim():'',topik,nota:$('nota').value.trim(),mod:mod.value,tarikh,jam,
         emel:$('emel').value.trim(),tel:$('tel').value.trim(),setuju:true,status:'baharu',dicipta:fb.serverTimestamp()});
       await b.commit();
+      maklumkan(id);
     }catch(err){
       console.error(err);
-      $('eHantar').textContent=err.code==='permission-denied'?'Tempahan ditolak. Slot itu mungkin baru diambil, sila pilih masa lain.':'Tempahan tidak dapat disahkan. Semak internet dan cuba lagi.';
-      drawSlots();return;
-    }finally{sibuk=false;$('hantar').disabled=false;$('hantar').textContent='Hantar tempahan'}
+      const ditolak=err.code==='permission-denied';
+      $('eHantar').textContent=ditolak?'Tempahan ditolak. Slot itu mungkin baru diambil, sila pilih masa lain.':'Tempahan tidak dapat disahkan. Semak internet dan cuba lagi.';
+      $('tukarMasa').hidden=!ditolak;$('ralat').hidden=false;
+      if(ditolak)drawSlots();
+      return;
+    }finally{sibuk=false;siap()}
   }
   $('dlgT').textContent=sudahDiisi?'Tempahan diterima!':'Contoh tempahan';
   $('mesej').textContent=sudahDiisi?'Tempahan disimpan untuk semakan kaunselor pelatih. Ini prototaip tugasan kursus.':'Mod demo: pangkalan data belum disambung, jadi tiada tempahan dihantar.';
-  $('ref').textContent=ref;$('copy').textContent='Salin rujukan';
-  const baris=[['Topik',topik.join(', ')],['Mod',mod.value],['Masa',new Date(tarikh+'T00:00').toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'long'})+', '+SLOTS.find(x=>x[0]===jam)[1]]];
+  $('ref').textContent=ref;$('copyT').textContent='Salin rujukan';
+  const baris=[['Topik',topik.join(', ')],['Mod',mod.value],['Masa',teksMasa(tarikh,jam)]];
   if(sokongan)baris.push(['Sokongan tambahan','Ya']);
-  $('sum').replaceChildren(...baris.map(([k,v])=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=k+': ';li.append(b,v);return li}));
+  $('sum').replaceChildren(...baris.map(([k,v])=>{const r=el('div');r.append(el('dt',k),el('dd',v));return r}));
+  // Kosongkan borang dan kembali ke langkah pertama
+  $('f').reset();$('f').dispatchEvent(new Event('change'));sudahPilih=false;setHari(ymd(first));drawSlots();kiraBaki();
+  document.querySelector('[data-edit="0"]').click();
   $('dlg').showModal();
-  $('f').reset();$('sokongBox').hidden=true;$('tarikh').value=ymd(first);drawSlots();
+}
+$('tukarMasa').addEventListener('click',()=>{$('ralat').hidden=true});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('ref').textContent);$('copyT').textContent='Disalin!'}catch(_){$('copyT').textContent='Salin manual'}});
+// Komik di telefon: butang ke panel seterusnya dan kiraan "1 / 4"
+document.querySelectorAll('.komik').forEach(k=>{
+  const n=k.children.length,kotak=el('div'),kira=el('p');
+  kotak.className='komik__kawal';kira.setAttribute('aria-live','polite');
+  const jarak=()=>k.children[1].offsetLeft-k.children[0].offsetLeft;
+  const semasa=()=>k.scrollLeft+k.clientWidth>=k.scrollWidth-4?n-1:Math.min(n-1,Math.round(k.scrollLeft/jarak()));
+  const butang=(nama,arah)=>{const b=el('button'),i=el('span');b.type='button';b.className='btn btn--secondary btn--icon';b.setAttribute('aria-label',nama);i.className='icon icon--arrow';i.setAttribute('aria-hidden','true');b.append(i);b.addEventListener('click',()=>{if(b.getAttribute('aria-disabled')!=='true')k.scrollTo({left:(semasa()+arah)*jarak()})});return b};
+  const balik=butang('Sebelumnya',-1),depan=butang('Seterusnya',1);
+  const kemas=()=>{if(!k.clientWidth)return;const i=semasa(),t=(i+1)+' / '+n;if(kira.textContent!==t)kira.textContent=t;balik.setAttribute('aria-disabled',String(i===0));depan.setAttribute('aria-disabled',String(i===n-1))};
+  kotak.append(balik,kira,depan);k.after(kotak);
+  k.addEventListener('scroll',kemas,{passive:true});new ResizeObserver(kemas).observe(k);
 });
-$('close').addEventListener('click',()=>$('dlg').close());
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('ref').textContent);$('copy').textContent='Disalin!'}catch(_){$('copy').textContent='Salin manual'}});
+// Bar tempahan di telefon: sembunyi di bahagian yang sudah ada butang atau nombor kecemasan
+const nampak=new Set(),utama=document.querySelector('.hero .btn--primary');
+const io=new IntersectionObserver(x=>{
+  x.forEach(e=>e.isIntersecting?nampak.add(e.target):nampak.delete(e.target));
+  const tunjuk=!nampak.size&&utama.getBoundingClientRect().bottom<0;
+  $('barTempah').inert=!tunjuk;$('barTempah').classList.toggle('bar-tempah--tunjuk',tunjuk);
+});
+[utama,$('tempah'),$('kecemasan'),document.querySelector('.site-footer')].forEach(x=>io.observe(x));
 </script>
 </body>
 </html>
