@@ -36,23 +36,6 @@
 <li><a class="nav__urgent" href="#kecemasan"><span class="icon icon--phone" aria-hidden="true"></span>Kecemasan</a></li>
 </ul>
 </nav>
-<div class="reader">
-<button class="btn btn--secondary btn--sm btn--icon" type="button" data-disclosure aria-expanded="false" aria-controls="bacaan" aria-label="Tetapan bacaan">Aa</button>
-<div class="reader__panel" id="bacaan" hidden>
-<fieldset class="segmented">
-<legend>Saiz tulisan</legend>
-<div class="segmented__options">
-<label><input type="radio" name="pref-text" value="normal" data-pref="text">Biasa</label>
-<label><input type="radio" name="pref-text" value="large" data-pref="text">Besar</label>
-<label><input type="radio" name="pref-text" value="larger" data-pref="text">Lebih besar</label>
-</div>
-</fieldset>
-<label class="switch">Mod mudah baca
-<input type="checkbox" role="switch" value="easy" data-pref="reading">
-</label>
-</div>
-</div>
-<button class="btn btn--secondary btn--sm" type="button" data-quick-exit aria-label="Keluar cepat">Keluar</button>
 <button class="btn btn--secondary btn--sm btn--icon menu-toggle" type="button" data-disclosure="menu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span class="icon icon--menu" aria-hidden="true"></span></button>
 </div>
 </header>
@@ -401,6 +384,19 @@
 <p>Program Remaja Peduli, Sekolah Selamat</p>
 <p class="muted">Bahan tugasan kursus SMK3063 E-Kaunseling sahaja. Bukan laman rasmi UMT atau mana-mana agensi.</p>
 <p class="muted">Kempen #SahabatBukanPembuli</p>
+</div>
+<div class="reader__panel" id="bacaan">
+<fieldset class="segmented">
+<legend>Saiz tulisan</legend>
+<div class="segmented__options">
+<label><input type="radio" name="pref-text" value="normal" data-pref="text">Biasa</label>
+<label><input type="radio" name="pref-text" value="large" data-pref="text">Besar</label>
+<label><input type="radio" name="pref-text" value="larger" data-pref="text">Lebih besar</label>
+</div>
+</fieldset>
+<label class="switch">Mod mudah baca
+<input type="checkbox" role="switch" value="easy" data-pref="reading">
+</label>
 </div>
 </div>
 </footer>

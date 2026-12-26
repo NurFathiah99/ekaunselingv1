@@ -22,22 +22,6 @@
 <header class="site-header">
 <div class="container site-header__bar">
 <a class="logo" href="/"><img src="img/logo.png" alt="Ekaunseling" width="640" height="159"></a>
-<div class="reader">
-<button class="btn btn--secondary btn--sm btn--icon" type="button" data-disclosure aria-expanded="false" aria-controls="bacaan" aria-label="Tetapan bacaan">Aa</button>
-<div class="reader__panel" id="bacaan" hidden>
-<fieldset class="segmented">
-<legend>Saiz tulisan</legend>
-<div class="segmented__options">
-<label><input type="radio" name="pref-text" value="normal" data-pref="text">Biasa</label>
-<label><input type="radio" name="pref-text" value="large" data-pref="text">Besar</label>
-<label><input type="radio" name="pref-text" value="larger" data-pref="text">Lebih besar</label>
-</div>
-</fieldset>
-<label class="switch">Mod mudah baca
-<input type="checkbox" role="switch" value="easy" data-pref="reading">
-</label>
-</div>
-</div>
 <button class="btn btn--secondary btn--sm" type="button" id="keluar" hidden>Log keluar</button>
 </div>
 </header>
@@ -67,6 +51,24 @@
 </div>
 </section>
 </main>
+<footer class="site-footer">
+<div class="container">
+<p>Panel kaunselor, prototaip tugasan kursus SMK3063.</p>
+<div class="reader__panel" id="bacaan">
+<fieldset class="segmented">
+<legend>Saiz tulisan</legend>
+<div class="segmented__options">
+<label><input type="radio" name="pref-text" value="normal" data-pref="text">Biasa</label>
+<label><input type="radio" name="pref-text" value="large" data-pref="text">Besar</label>
+<label><input type="radio" name="pref-text" value="larger" data-pref="text">Lebih besar</label>
+</div>
+</fieldset>
+<label class="switch">Mod mudah baca
+<input type="checkbox" role="switch" value="easy" data-pref="reading">
+</label>
+</div>
+</div>
+</footer>
 <dialog class="dialog" id="dlgBorang" aria-labelledby="borangT">
 <div class="dialog__body">
 <h3 id="borangT" tabindex="-1" autofocus></h3>

@@ -177,3 +177,7 @@ body { font-weight: 600; }
 .kerusi .choice:has(:disabled) b::before { content: '✕ '; }
 .kerusi[aria-busy] .choice { opacity: 0.55; }
 @media (min-width: 40em) { .kerusi { grid-template-columns: repeat(4, 1fr); } }
+
+/* Tetapan bacaan berada di kaki laman supaya menu atas ringkas */
+.site-footer .reader__panel { width: 24rem; max-width: 100%; color: var(--c-ink); box-shadow: none; animation: none; }
+@media (max-width: 40em) { [data-text="larger"] .logo { flex-basis: 5.5rem; } }
