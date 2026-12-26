@@ -421,7 +421,7 @@
 </dialog>
 
 <script type="module">
-import {firebaseConfig,sudahDiisi,pangkalan,lokal} from './firebase-config.js';
+import {muatConfig,pangkalan,lokal} from './firebase-config.js';
 // Langkah borang, semakan jawapan dan dialog dikendalikan oleh js/main.js
 const $=id=>document.getElementById(id);
 const SLOTS=[['08','8:00','pagi'],['09','9:00','pagi'],['10','10:00','pagi'],['11','11:00','pagi'],['12','12:00','tgh'],['14','2:00','ptg'],['15','3:00','ptg'],['16','4:00','ptg']];
@@ -429,7 +429,7 @@ const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
 let fb,db;
-const sedia=sudahDiisi?import(pangkalan).then(m=>{fb=m;db=m.getFirestore(m.initializeApp(firebaseConfig))}):Promise.resolve();
+const sedia=Promise.all([import(pangkalan),muatConfig()]).then(([m,c])=>{fb=m;db=m.getFirestore(m.initializeApp(c))});
 sedia.catch(()=>{});
 const today=new Date(),first=new Date(today);
 if(first.getHours()>=16)first.setDate(first.getDate()+1);
@@ -456,7 +456,6 @@ function tunjukBaki(v,penuh){
 }
 // Baki slot bagi setiap hari. Jika gagal, borang masih berfungsi tanpa bilangan ini.
 async function kiraBaki(){
-  if(!sudahDiisi)return;
   try{
     await sedia;
     const q=await fb.getDocs(fb.query(fb.collection(db,'slots'),fb.where('tarikh','>=',ymd(first)))),ikut={};
@@ -480,7 +479,7 @@ function tandaSlot(l,v,penuh){
 let menyemak=false;
 async function segarSlot(){
   const g=giliran,v=$('tarikh').value;
-  if(menyemak||sibuk||!sudahDiisi||document.hidden||$('fsMasa').hidden||!$('slots').querySelector('label')||$('slots').hasAttribute('aria-busy'))return;
+  if(menyemak||sibuk||document.hidden||$('fsMasa').hidden||!$('slots').querySelector('label')||$('slots').hasAttribute('aria-busy'))return;
   menyemak=true;
   try{
     const penuh=await slotPenuh(v);
@@ -498,15 +497,13 @@ async function drawSlots(){
   const lama=[...$('slots').querySelectorAll('input')];lama.forEach(i=>{i.checked=false;i.disabled=true});
   $('slots').removeAttribute('aria-busy');ralatMasa('');$('fsSlot').querySelector('.field__error')?.remove();
   if(!d||d.getDay()%6===0||v<ymd(new Date())||v>ymd(max)){$('slots').textContent='';ralatMasa('Sila pilih hari lain.');return}
-  let penuh=new Set();
-  if(sudahDiisi){
-    $('slots').setAttribute('aria-busy','true');if(!lama.length)$('slots').textContent='Menyemak slot...';
-    try{
-      penuh=await slotPenuh(v);
-    }catch(e){console.error(e);if(g===giliran){$('slots').removeAttribute('aria-busy');$('slots').textContent='';ralatMasa('Slot tidak dapat dimuatkan. Semak internet dan tekan hari itu semula.')}return}
-    if(g!==giliran)return;
-    tunjukBaki(v,penuh);
-  }
+  let penuh;
+  $('slots').setAttribute('aria-busy','true');if(!lama.length)$('slots').textContent='Menyemak slot...';
+  try{
+    penuh=await slotPenuh(v);
+  }catch(e){console.error(e);if(g===giliran){$('slots').removeAttribute('aria-busy');$('slots').textContent='';ralatMasa('Slot tidak dapat dimuatkan. Semak internet dan tekan hari itu semula.')}return}
+  if(g!==giliran)return;
+  tunjukBaki(v,penuh);
   $('slots').removeAttribute('aria-busy');
   $('slots').replaceChildren(...SLOTS.map(([j,t,w])=>{
     const l=el('label'),i=el('input'),s=el('span');
@@ -560,29 +557,27 @@ async function hantar(akhir){
   const tarikh=$('tarikh').value,jam=slot.value,id=tarikh+'_'+jam;
   const ref='SBP-'+ymd(new Date()).slice(2).replace(/-/g,'')+'-'+(1000+crypto.getRandomValues(new Uint32Array(1))[0]%9000);
   const sokongan=$('sokong').checked;
-  if(sudahDiisi){
-    sibuk=true;const siap=setBusy($('hantar'),'Menghantar...');
-    try{
-      await sedia;
-      // Kedua-dua dokumen disimpan serentak: slot yang sudah diambil akan ditolak oleh firestore.rules
-      const b=fb.writeBatch(db);
-      b.set(fb.doc(db,'slots',id),{tarikh,jam});
-      b.set(fb.doc(db,'tempahan',id),{ref,nama:$('nama').value.trim(),tingkatan:$('ting').value,kelas:$('kelas').value.trim(),
-        sokongan,sokonganNota:sokongan?$('sokongNota').value.trim():'',topik,nota:$('nota').value.trim(),mod:mod.value,tarikh,jam,
-        emel:$('emel').value.trim(),tel:$('tel').value.trim(),setuju:true,status:'baharu',dicipta:fb.serverTimestamp()});
-      await b.commit();
-      maklumkan(id);
-    }catch(err){
-      console.error(err);
-      const ditolak=err.code==='permission-denied';
-      $('eHantar').textContent=ditolak?'Tempahan ditolak. Slot itu mungkin baru diambil, sila pilih masa lain.':'Tempahan tidak dapat disahkan. Semak internet dan cuba lagi.';
-      $('tukarMasa').hidden=!ditolak;$('ralat').hidden=false;
-      if(ditolak)drawSlots();
-      return;
-    }finally{sibuk=false;siap()}
-  }
-  $('dlgT').textContent=sudahDiisi?'Tempahan diterima!':'Contoh tempahan';
-  $('mesej').textContent=sudahDiisi?'Tempahan disimpan untuk semakan kaunselor pelatih. Ini prototaip tugasan kursus.':'Mod demo: pangkalan data belum disambung, jadi tiada tempahan dihantar.';
+  sibuk=true;const siap=setBusy($('hantar'),'Menghantar...');
+  try{
+    await sedia;
+    // Kedua-dua dokumen disimpan serentak: slot yang sudah diambil akan ditolak oleh firestore.rules
+    const b=fb.writeBatch(db);
+    b.set(fb.doc(db,'slots',id),{tarikh,jam});
+    b.set(fb.doc(db,'tempahan',id),{ref,nama:$('nama').value.trim(),tingkatan:$('ting').value,kelas:$('kelas').value.trim(),
+      sokongan,sokonganNota:sokongan?$('sokongNota').value.trim():'',topik,nota:$('nota').value.trim(),mod:mod.value,tarikh,jam,
+      emel:$('emel').value.trim(),tel:$('tel').value.trim(),setuju:true,status:'baharu',dicipta:fb.serverTimestamp()});
+    await b.commit();
+    maklumkan(id);
+  }catch(err){
+    console.error(err);
+    const ditolak=err.code==='permission-denied';
+    $('eHantar').textContent=ditolak?'Tempahan ditolak. Slot itu mungkin baru diambil, sila pilih masa lain.':'Tempahan tidak dapat disahkan. Semak internet dan cuba lagi.';
+    $('tukarMasa').hidden=!ditolak;$('ralat').hidden=false;
+    if(ditolak)drawSlots();
+    return;
+  }finally{sibuk=false;siap()}
+  $('dlgT').textContent='Tempahan diterima!';
+  $('mesej').textContent='Tempahan disimpan untuk semakan kaunselor pelatih. Ini prototaip tugasan kursus.';
   $('ref').textContent=ref;$('copyT').textContent='Salin rujukan';
   const baris=[['Topik',topik.join(', ')],['Mod',mod.value],['Masa',teksMasa(tarikh,jam)]];
   if(sokongan)baris.push(['Sokongan tambahan','Ya']);

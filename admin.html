@@ -86,15 +86,15 @@
 </div>
 </dialog>
 <script type="module">
-import {firebaseConfig,sudahDiisi,pangkalan} from './firebase-config.js';
+import {muatConfig,pangkalan} from './firebase-config.js';
 const $=id=>document.getElementById(id),msg=t=>{$('msg').textContent=t;$('msgKotak').hidden=!t};
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const gambar=n=>{const X='http://www.w3.org/2000/svg',s=document.createElementNS(X,'svg'),u=document.createElementNS(X,'use');s.setAttribute('class','gambar gambar--besar');s.setAttribute('aria-hidden','true');u.setAttribute('href','img/gambar.svg#'+n);s.append(u);return s};
 const ikon=n=>{const i=el('span',null,'icon icon--'+n);i.setAttribute('aria-hidden','true');return i};
-if(!sudahDiisi)msg('Isi firebase-config.js dahulu.');
+const [fb,tetapan]=await Promise.all([import(pangkalan),muatConfig()]).catch(e=>{console.error(e);return []});
+if(!tetapan)msg('Panel tidak dapat disambung. Semak internet dan muat semula laman.');
 else{
-const fb=await import(pangkalan);
-const app=fb.initializeApp(firebaseConfig),db=fb.getFirestore(app),auth=fb.getAuth(app);
+const app=fb.initializeApp(tetapan),db=fb.getFirestore(app),auth=fb.getAuth(app);
 let data=[],pilihan='',akanPadam=null;
 const papar=masuk=>{$('panel').hidden=!masuk;$('keluar').hidden=!masuk;$('segar').hidden=!masuk;$('masuk').hidden=masuk};
 fb.onAuthStateChanged(auth,async u=>{

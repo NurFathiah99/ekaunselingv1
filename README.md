@@ -22,12 +22,13 @@ Static site, no build step. Vercel serves it, Firestore stores bookings.
 | `img/gambar.svg` | Small pictures in the logo style, used by name: `img/gambar.svg#chat` |
 | `img/ikon-telefon.png`, `img/kongsi.png` | Phone home-screen icon and shared-link picture |
 | `js/prefs.js`, `js/main.js` | Design system behaviour: reading settings, menu, form steps, dialogs |
-| `firebase-config.js` | Firebase web config (filled in); picks the fake database on localhost |
+| `firebase-config.js` | Loads the Firebase settings; picks the fake database on localhost |
+| `api/config.mjs` | Vercel Function that gives the pages the `FIREBASE_` values |
 | `firestore.rules` | Paste into Firebase console > Firestore > Rules, then Publish |
 | `api/maklum.mjs`, `api/_emel.mjs` | Vercel Function that e-mails the counsellors about a new booking, and the e-mail text |
 | `vendor/firebase.js` | Bundled Firebase SDK, do not edit |
 
-Firebase project: `e-kaunselingv1`.
+Firebase project: `ekaunselingv1`. Its web config is in `.env` as `FIREBASE_...` and must also be in Vercel > Environment Variables, or bookings and login stop working. These values are public by design; `firestore.rules` protects the data.
 
 ## Local testing
 Double-click `UJI-LAMAN.bat` (needs Python), or run `python local/server.py`. Guide for non-developers: `PANDUAN-UJIAN.md`.
