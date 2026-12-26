@@ -7,7 +7,7 @@ const balas = (status, hasil) => Response.json({ hasil }, { status });
 
 export async function POST(request) {
   const { id } = await request.json().catch(() => null) ?? {};
-  const [, tarikh, jam] = (typeof id === 'string' && id.match(/^(20\d\d-\d\d-\d\d)_(\d\d)$/)) || [];
+  const [, tarikh, jam] = (typeof id === 'string' && id.match(/^(20\d\d-\d\d-\d\d)_(\d\d)_[1-5]$/)) || [];
   if (!Object.hasOwn(JAM, jam ?? '') || Number.isNaN(Date.parse(tarikh))) return balas(400, 'id tidak sah');
 
   const { FIREBASE_PROJECT_ID, RESEND_API_KEY, KAUNSELOR_EMEL, EMEL_DARI } = process.env;

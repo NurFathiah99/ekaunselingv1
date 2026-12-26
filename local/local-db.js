@@ -18,9 +18,12 @@ export const doc=(_,nama,id)=>({nama,id});
 
 export async function getDocs(q){
   const docs=Object.entries(baca()[q.nama]||{})
-    .filter(([,v])=>q.tapis.every(t=>t.op==='>='?v[t.medan]>=t.nilai:v[t.medan]===t.nilai))
+    .filter(([,v])=>q.tapis.every(t=>t.op==='>='?v[t.medan]>=t.nilai:t.op==='>'?v[t.medan]>t.nilai:v[t.medan]===t.nilai))
     .map(([id,v])=>snap(id,v));
   return {docs};
+}
+export async function getDoc(r){
+  return snap(r.id,(baca()[r.nama]||{})[r.id]);
 }
 export async function updateDoc(r,perubahan){
   const d=baca();Object.assign(d[r.nama][r.id],perubahan);simpan(d);
@@ -29,11 +32,13 @@ export function writeBatch(){
   const kerja=[];
   return {
     set:(r,v)=>kerja.push([r,v]),
+    update:(r,v)=>kerja.push([r,v,true]),
     delete:r=>kerja.push([r,null]),
     async commit(){
       const d=baca();
-      for(const [r,v] of kerja){
+      for(const [r,v,ubah] of kerja){
         d[r.nama]??={};
+        if(ubah){if(!d[r.nama][r.id])throw new Error('Dokumen tiada');Object.assign(d[r.nama][r.id],v);continue}
         if(v&&d[r.nama][r.id]){const e=new Error('Slot sudah diambil');e.code='permission-denied';throw e}
         if(v)d[r.nama][r.id]=v;else delete d[r.nama][r.id];
       }

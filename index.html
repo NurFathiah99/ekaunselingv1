@@ -161,8 +161,8 @@
 <h2>Macam mana ia berfungsi</h2>
 <ol class="strip">
 <li><span class="strip__num" aria-hidden="true">1</span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#borang"></use></svg><h3>Isi borang</h3><p>Pilih topik, mod sesi dan masa yang sesuai.</p></li>
-<li><span class="strip__num" aria-hidden="true">2</span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#rujukan"></use></svg><h3>Dapat nombor rujukan</h3><p>Simpan nombor ini untuk semakan.</p></li>
-<li><span class="strip__num" aria-hidden="true">3</span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#hubungi"></use></svg><h3>Kaunselor hubungi</h3><p>Kaunselor sahkan janji temu melalui cara hubungan pilihan awak.</p></li>
+<li><span class="strip__num" aria-hidden="true">2</span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#rujukan"></use></svg><h3>Dapat nombor rujukan</h3><p>Simpan nombor ini untuk <a href="#semak">semak atau batalkan</a> tempahan.</p></li>
+<li><span class="strip__num" aria-hidden="true">3</span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#hubungi"></use></svg><h3>Kaunselor hubungi</h3><p>Sebelum masa sesi, kaunselor sahkan janji temu dengan cara yang selamat untuk awak.</p></li>
 <li><span class="strip__num" aria-hidden="true">4</span><svg class="gambar" aria-hidden="true"><use href="img/gambar.svg#sesi"></use></svg><h3>Sesi bermula</h3><p>Bercerita melalui chat, audio, video call atau e-mel.</p></li>
 </ol>
 </div>
@@ -170,7 +170,8 @@
 
 <section id="tempah">
 <div class="container">
-<h2>Tempah janji temu</h2>
+<div><h2>Tempah janji temu</h2>
+<p>Sudah tempah? <a href="#semak">Semak atau batalkan tempahan</a></p></div>
 <form id="f" data-stepper="Tempahan belum dihantar. Muat semula laman dan cuba lagi." autocomplete="off" novalidate>
 <ol class="progress" aria-label="Langkah tempahan">
 <li><span>Topik</span></li>
@@ -285,6 +286,19 @@
 <label class="field__label" for="tel">No. telefon (awak atau penjaga)</label>
 <input class="input" type="tel" id="tel" name="tel" maxlength="25" inputmode="tel" enterkeyhint="next">
 </div>
+<fieldset class="field" data-error="Pilih cara yang selamat untuk awak.">
+<legend class="field__label">Cara selamat hubungi saya</legend>
+<p class="field__hint">Fikirkan siapa lagi yang mungkin nampak telefon atau e-mel awak.</p>
+<div class="choices">
+<label class="choice"><input type="radio" name="kontak" id="k1" value="Seperti biasa"><span><b>Seperti biasa</b><small>Boleh telefon, mesej atau e-mel.</small></span></label>
+<label class="choice"><input type="radio" name="kontak" id="k2" value="Mesej sahaja, jangan telefon"><span><b>Mesej sahaja</b><small>Jangan telefon saya.</small></span></label>
+<label class="choice"><input type="radio" name="kontak" id="k3" value="Jangan sebut kaunseling"><span><b>Jangan sebut kaunseling</b><small>Orang lain mungkin nampak atau dengar.</small></span></label>
+</div>
+</fieldset>
+<div class="field">
+<label class="field__label" for="kontakNota">Waktu yang selamat <span class="field__optional">(pilihan)</span></label>
+<input class="input" type="text" id="kontakNota" name="kontakNota" maxlength="120" enterkeyhint="next" placeholder="Contoh: selepas 4 petang">
+</div>
 <div class="step__actions">
 <button class="btn btn--primary" type="submit">Seterusnya <span class="icon icon--arrow" aria-hidden="true"></span></button>
 <button class="btn btn--quiet" type="button" data-back>Kembali</button>
@@ -304,6 +318,8 @@
 <div><dt>Sokongan</dt><dd data-review="sokong" id="semakSokong"></dd><dd><button class="btn btn--quiet btn--sm" type="button" data-edit="3">Ubah<span class="visually-hidden"> sokongan</span></button></dd></div>
 <div><dt>E-mel</dt><dd data-review="emel"></dd><dd><button class="btn btn--quiet btn--sm" type="button" data-edit="4">Ubah<span class="visually-hidden"> e-mel</span></button></dd></div>
 <div><dt>Telefon</dt><dd data-review="tel"></dd><dd><button class="btn btn--quiet btn--sm" type="button" data-edit="4">Ubah<span class="visually-hidden"> telefon</span></button></dd></div>
+<div><dt>Cara selamat</dt><dd data-review="kontak"></dd><dd><button class="btn btn--quiet btn--sm" type="button" data-edit="4">Ubah<span class="visually-hidden"> cara selamat</span></button></dd></div>
+<div><dt>Waktu selamat</dt><dd data-review="kontakNota"></dd><dd><button class="btn btn--quiet btn--sm" type="button" data-edit="4">Ubah<span class="visually-hidden"> waktu selamat</span></button></dd></div>
 </dl>
 <fieldset class="field">
 <legend class="field__label">Persetujuan</legend>
@@ -330,6 +346,27 @@
 <p><b>Dalam bahaya sekarang?</b> E-kaunseling bukan perkhidmatan kecemasan.</p>
 <a class="btn btn--danger btn--sm" href="tel:999"><span class="icon icon--phone" aria-hidden="true"></span>Telefon 999</a>
 </aside>
+</div>
+</section>
+
+<section id="semak">
+<div class="container">
+<div><h2>Semak tempahan</h2>
+<p>Masukkan nombor rujukan yang awak terima selepas menempah. Nama dan topik awak tidak akan dipaparkan.</p></div>
+<form class="form" id="fSemak" autocomplete="off" novalidate>
+<div class="field">
+<label class="field__label" for="rujukan">Nombor rujukan</label>
+<input class="input" type="text" id="rujukan" maxlength="30" autocapitalize="characters" spellcheck="false" placeholder="SBP-XXXX-XXXX-XXXX" aria-describedby="semakMesej">
+<p class="semak__mesej" id="semakMesej" role="status"></p>
+</div>
+<div><button class="btn btn--primary" type="submit" id="butangSemak">Semak</button></div>
+</form>
+<div class="card semak__hasil" id="semakHasil" role="status" hidden>
+<p><span id="semakStatus" class="badge"></span></p>
+<h3 id="semakMasaSesi"></h3>
+<p id="semakTerang"></p>
+<div><button class="btn btn--secondary" type="button" id="batal">Batalkan tempahan</button></div>
+</div>
 </div>
 </section>
 
@@ -380,10 +417,29 @@
 
 <footer class="site-footer">
 <div class="container">
+<div class="kaki">
+<div class="kaki__utama">
+<p class="kaki__jenama"><img src="img/ikon.png" alt="" width="192" height="192" loading="lazy"><span>Ekaunseling</span></p>
+<p>Tempat selamat untuk murid Tingkatan 1 hingga 3 bercerita dan dapatkan sokongan.</p>
+<p class="muted">Kempen #SahabatBukanPembuli<br>Program Remaja Peduli, Sekolah Selamat</p>
+</div>
+<nav aria-labelledby="kaki-pautan">
+<h2 id="kaki-pautan">Pautan</h2>
+<ul>
+<li><a href="#tentang">Tentang</a></li>
+<li><a href="#cara">Cara ia berfungsi</a></li>
+<li><a href="#tempah">Tempah janji temu</a></li>
+<li><a href="#semak">Semak tempahan</a></li>
+<li><a href="#kaunselor">Kaunselor kami</a></li>
+<li><a href="#soalan">Soalan lazim</a></li>
+</ul>
+</nav>
 <div>
-<p>Program Remaja Peduli, Sekolah Selamat</p>
-<p class="muted">Bahan tugasan kursus SMK3063 E-Kaunseling sahaja. Bukan laman rasmi UMT atau mana-mana agensi.</p>
-<p class="muted">Kempen #SahabatBukanPembuli</p>
+<h2>Bantuan segera</h2>
+<ul>
+<li><a href="tel:999"><span class="icon icon--phone" aria-hidden="true"></span><span><b>999</b> Kecemasan</span></a></li>
+<li><a href="tel:15999"><span class="icon icon--phone" aria-hidden="true"></span><span><b>15999</b> Talian Kasih</span></a></li>
+</ul>
 </div>
 <div class="reader__panel" id="bacaan">
 <fieldset class="segmented">
@@ -399,6 +455,7 @@
 </label>
 </div>
 </div>
+</div>
 </footer>
 
 <dialog class="dialog" id="dlg" aria-labelledby="dlgT">
@@ -408,16 +465,38 @@
 <div><p>Nombor rujukan awak:</p>
 <h3 id="ref"></h3></div>
 <dl class="summary" id="sum"></dl>
+<div class="seterusnya">
+<h3>Apa jadi selepas ini?</h3>
+<ol>
+<li>Simpan nombor rujukan di atas.</li>
+<li id="nextKontak"></li>
+<li>Nak tahu status atau batalkan? Guna <a href="#semak" id="keSemak">Semak tempahan</a>.</li>
+</ol>
+</div>
 <p class="muted" id="mesej"></p>
 <div class="row row--stack">
 <button class="btn btn--primary" type="button" id="copy"><span class="icon icon--copy" aria-hidden="true"></span><span id="copyT">Salin rujukan</span></button>
+<button class="btn btn--secondary" type="button" id="kalendar"><span class="icon icon--calendar" aria-hidden="true"></span>Tambah ke kalendar</button>
 <button class="btn btn--quiet" type="button" id="close" data-dialog-close>Tutup</button>
 </div>
 </div>
 </dialog>
 
+<dialog class="dialog" id="dlgBatal" aria-labelledby="batalT">
+<div class="dialog__body">
+<h3 id="batalT">Batalkan tempahan ini?</h3>
+<p>Masa ini akan dibuka untuk murid lain. Jika awak masih perlukan bantuan, tempah masa lain atau beritahu guru yang dipercayai.</p>
+<div class="row row--stack">
+<button class="btn btn--danger" type="button" id="sahBatal" data-dialog-close>Ya, batalkan</button>
+<button class="btn btn--quiet" type="button" autofocus data-dialog-close>Kekalkan tempahan</button>
+</div>
+</div>
+</dialog>
+<script type="module" src="js/baca.js"></script>
 <script type="module">
 import {muatConfig,pangkalan,lokal} from './firebase-config.js';
+import {KAPASITI,cuti,kodRawak,teksMasa} from './js/tetapan.js';
+import {pasangSemak} from './js/semak.js';
 // Langkah borang, semakan jawapan dan dialog dikendalikan oleh js/main.js
 const $=id=>document.getElementById(id);
 const SLOTS=[['08','8:00','pagi'],['09','9:00','pagi'],['10','10:00','pagi'],['11','11:00','pagi'],['12','12:00','tgh'],['14','2:00','ptg'],['15','3:00','ptg'],['16','4:00','ptg']];
@@ -425,17 +504,18 @@ const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
 let fb,db;
-const sedia=Promise.all([import(pangkalan),muatConfig()]).then(([m,c])=>{fb=m;db=m.getFirestore(m.initializeApp(c))});
+const sedia=Promise.all([import(pangkalan),muatConfig()]).then(([m,c])=>{fb=m;db=m.getFirestore(m.initializeApp(c));return {fb,db}});
 sedia.catch(()=>{});
 const today=new Date(),first=new Date(today);
 if(first.getHours()>=16)first.setDate(first.getDate()+1);
-while(first.getDay()===0||first.getDay()===6)first.setDate(first.getDate()+1);
-const max=new Date(today);max.setDate(max.getDate()+30);
+while(first.getDay()%6===0||cuti(ymd(first)))first.setDate(first.getDate()+1);
+const max=new Date(Math.max(today,first));max.setDate(max.getDate()+30);
 // Pilihan hari: hanya hari persekolahan dalam masa 30 hari
 let sudahPilih=false;
 for(const d=new Date(first);ymd(d)<=ymd(max);d.setDate(d.getDate()+1)){
-  if(d.getDay()%6===0)continue;
-  const v=ymd(d),l=el('label'),i=el('input'),baki=el('small',' ');
+  const v=ymd(d);
+  if(d.getDay()%6===0||cuti(v))continue;
+  const l=el('label'),i=el('input'),baki=el('small',' ');
   l.className='day';i.type='radio';i.name='hari';i.value=v;baki.id='baki-'+v;
   // click juga berlaku apabila hari yang sama ditekan semula atau dipilih dengan papan kekunci
   i.addEventListener('click',()=>{sudahPilih=true;$('tarikh').value=v;drawSlots()});
@@ -450,21 +530,23 @@ function tunjukBaki(v,penuh){
   const n=SLOTS.filter(([j])=>!penuh.has(j)&&!sudahLepas(v,j)).length;
   $('baki-'+v).textContent=n?n+' slot':'Penuh';radioHari(v).disabled=!n&&!radioHari(v).checked;return n;
 }
+// Satu masa penuh apabila semua tempat (KAPASITI) sudah diambil
+function jamPenuh(slot){const n={};slot.forEach(s=>n[s.jam]=(n[s.jam]||0)+1);return new Set(Object.keys(n).filter(j=>n[j]>=KAPASITI))}
 // Baki slot bagi setiap hari. Jika gagal, borang masih berfungsi tanpa bilangan ini.
 async function kiraBaki(){
   try{
     await sedia;
     const q=await fb.getDocs(fb.query(fb.collection(db,'slots'),fb.where('tarikh','>=',ymd(first)))),ikut={};
-    q.docs.forEach(x=>{const s=x.data();(ikut[s.tarikh]??=new Set()).add(s.jam)});
-    const hari=[...document.querySelectorAll('input[name=hari]')],ada=hari.filter(i=>tunjukBaki(i.value,ikut[i.value]||new Set()));
+    q.docs.forEach(x=>{const s=x.data();(ikut[s.tarikh]??=[]).push(s)});
+    const hari=[...document.querySelectorAll('input[name=hari]')],ada=hari.filter(i=>tunjukBaki(i.value,jamPenuh(ikut[i.value]||[])));
     if(!sudahPilih&&ada.length&&!ada.some(i=>i.checked)){const penuh=$('tarikh').value;setHari(ada[0].value);radioHari(penuh).disabled=true;drawSlots()}
   }catch(e){console.error(e)}
 }
 const ralatMasa=t=>{$('eMasa').lastElementChild.textContent=t;$('eMasa').hidden=!t};
 const slotDipilih=()=>document.querySelector('input[name=slot]:checked');
-const teksMasa=(tarikh,jam)=>{const s=SLOTS.find(x=>x[0]===jam);return new Date(tarikh+'T00:00').toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'long'})+', '+s[1]+' '+s[2]};
 let giliran=0;
-const slotPenuh=async v=>{await sedia;const q=await fb.getDocs(fb.query(fb.collection(db,'slots'),fb.where('tarikh','==',v)));return new Set(q.docs.map(x=>x.data().jam))};
+const slotHari=async v=>{await sedia;return (await fb.getDocs(fb.query(fb.collection(db,'slots'),fb.where('tarikh','==',v)))).docs.map(x=>({id:x.id,...x.data()}))};
+const slotPenuh=async v=>jamPenuh(await slotHari(v));
 // Tanda setiap masa seperti kerusi wayang: kosong, sudah ditempah atau sudah tamat
 function tandaSlot(l,v,penuh){
   const i=l.querySelector('input'),t=SLOTS.find(s=>s[0]===i.value),ambil=penuh.has(i.value),tutup=ambil||sudahLepas(v,i.value);
@@ -541,6 +623,21 @@ async function maklumkan(id){
   }catch(e){console.error(e)}
 }
 let sibuk=false;
+// Ambil satu tempat kosong. Jika orang lain sempat mengambilnya dahulu, cuba tempat lain.
+async function simpan(data){
+  for(let cuba=1;;cuba++){
+    const ada=(await slotHari(data.tarikh)).filter(s=>s.jam===data.jam),awal=data.tarikh+'_'+data.jam+'_';
+    const kosong=Array.from({length:KAPASITI},(_,i)=>String(i+1)).filter(n=>!ada.some(s=>s.id===awal+n));
+    if(ada.length>=KAPASITI||!kosong.length)throw Object.assign(new Error('Penuh'),{code:'permission-denied'});
+    const tempat=kosong[Math.floor(Math.random()*kosong.length)],slot=awal+tempat,pid=kodRawak(20),{tarikh,jam,ref}=data;
+    // Ketiga-tiga dokumen disimpan serentak; firestore.rules menolak jika tidak lengkap atau tempat sudah diambil
+    const b=fb.writeBatch(db);
+    b.set(fb.doc(db,'slots',slot),{tarikh,jam,tempat,tempahan:pid});
+    b.set(fb.doc(db,'semakan',ref),{status:'baharu',tarikh,jam,slot,tempahan:pid});
+    b.set(fb.doc(db,'tempahan',pid),{...data,slot,kaunselor:'',setuju:true,status:'baharu',dicipta:fb.serverTimestamp()});
+    try{await b.commit();return slot}catch(e){if(e.code!=='permission-denied'||cuba>=4)throw e}
+  }
+}
 async function hantar(akhir){
   if(sibuk)return;
   $('ralat').hidden=true;
@@ -550,19 +647,15 @@ async function hantar(akhir){
   if(!slot){document.querySelector('[data-edit="2"]').click();return}
   const topik=[...document.querySelectorAll('#topik input:checked')].map(i=>i.value);
   const mod=document.querySelector('input[name=mod]:checked');
-  const tarikh=$('tarikh').value,jam=slot.value,id=tarikh+'_'+jam;
-  const ref='SBP-'+ymd(new Date()).slice(2).replace(/-/g,'')+'-'+(1000+crypto.getRandomValues(new Uint32Array(1))[0]%9000);
+  const kontak=document.querySelector('input[name=kontak]:checked').value;
+  const tarikh=$('tarikh').value,jam=slot.value,ref='SBP-'+kodRawak(12).match(/.{4}/g).join('-');
   const sokongan=$('sokong').checked;
   sibuk=true;const siap=setBusy($('hantar'),'Menghantar...');
   try{
     await sedia;
-    // Kedua-dua dokumen disimpan serentak: slot yang sudah diambil akan ditolak oleh firestore.rules
-    const b=fb.writeBatch(db);
-    b.set(fb.doc(db,'slots',id),{tarikh,jam});
-    b.set(fb.doc(db,'tempahan',id),{ref,nama:$('nama').value.trim(),tingkatan:$('ting').value,kelas:$('kelas').value.trim(),
+    const id=await simpan({ref,nama:$('nama').value.trim(),tingkatan:$('ting').value,kelas:$('kelas').value.trim(),
       sokongan,sokonganNota:sokongan?$('sokongNota').value.trim():'',topik,nota:$('nota').value.trim(),mod:mod.value,tarikh,jam,
-      emel:$('emel').value.trim(),tel:$('tel').value.trim(),setuju:true,status:'baharu',dicipta:fb.serverTimestamp()});
-    await b.commit();
+      emel:$('emel').value.trim(),tel:$('tel').value.trim(),kontak,kontakNota:$('kontakNota').value.trim()});
     maklumkan(id);
   }catch(err){
     console.error(err);
@@ -573,7 +666,9 @@ async function hantar(akhir){
     return;
   }finally{sibuk=false;siap()}
   $('dlgT').textContent='Tempahan diterima!';
-  $('mesej').textContent='Tempahan disimpan untuk semakan kaunselor pelatih. Ini prototaip tugasan kursus.';
+  $('mesej').textContent='Ini prototaip tugasan kursus. Dalam bahaya? Hubungi 999 atau Talian Kasih 15999, jangan tunggu sesi.';
+  $('nextKontak').textContent='Kaunselor pelatih akan hubungi awak sebelum masa sesi. Pilihan awak: '+kontak.toLowerCase()+'.';
+  akhirTempah={tarikh,jam,ref};
   $('ref').textContent=ref;$('copyT').textContent='Salin rujukan';
   const baris=[['Topik',topik.join(', ')],['Mod',mod.value],['Masa',teksMasa(tarikh,jam)]];
   if(sokongan)baris.push(['Sokongan tambahan','Ya']);
@@ -583,6 +678,15 @@ async function hantar(akhir){
   document.querySelector('[data-edit="0"]').click();
   $('dlg').showModal();
 }
+let akhirTempah;
+// Fail kalendar: tajuk umum sahaja, supaya orang lain tidak tahu ini sesi kaunseling
+$('kalendar').addEventListener('click',()=>{
+  const {tarikh,jam}=akhirTempah,mula=new Date(tarikh+'T'+jam+':00:00+08:00'),z=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Janji temu//MS','BEGIN:VEVENT','UID:'+kodRawak(16),'DTSTAMP:'+z(new Date()),'DTSTART:'+z(mula),'DTEND:'+z(new Date(+mula+36e5)),'SUMMARY:Janji temu','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+  const a=el('a'),u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.href=u;a.download='janji-temu.ics';a.click();setTimeout(()=>URL.revokeObjectURL(u),6e4);
+});
+$('keSemak').addEventListener('click',()=>{$('rujukan').value=akhirTempah.ref;$('dlg').close()});
+pasangSemak(sedia,()=>{drawSlots();kiraBaki()});
 $('tukarMasa').addEventListener('click',()=>{$('ralat').hidden=true});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('ref').textContent);$('copyT').textContent='Disalin!'}catch(_){$('copyT').textContent='Salin manual'}});
 // Komik di telefon: butang ke panel seterusnya dan kiraan "1 / 4"

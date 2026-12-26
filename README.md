@@ -21,6 +21,9 @@ Static site, no build step. Vercel serves it, Firestore stores bookings.
 | `img/logo.png`, `img/ikon.png` | Main logo and browser tab icon |
 | `img/gambar.svg` | Small pictures in the logo style, used by name: `img/gambar.svg#chat` |
 | `img/ikon-telefon.png`, `img/kongsi.png` | Phone home-screen icon and shared-link picture |
+| `js/tetapan.js` | **Edit this** for holidays, places per time and counsellor names (names and the limit of 5 are also in `firestore.rules`) |
+| `js/semak.js` | Booking status check |
+| `js/baca.js`, `audio/` | "Baca kuat" button and its Malay recordings. If wording on the page changes, edit `local/skrip-suara.json` and run `local/buat-suara.py`. Voice: [facebook/mms-tts-zlm](https://huggingface.co/facebook/mms-tts-zlm) by Meta, CC BY-NC 4.0 (**non-commercial use only**) |
 | `js/prefs.js`, `js/main.js` | Design system behaviour: reading settings, menu, form steps, dialogs |
 | `firebase-config.js` | Loads the Firebase settings; picks the fake database on localhost |
 | `api/config.mjs` | Vercel Function that gives the pages the `FIREBASE_` values |
@@ -56,6 +59,9 @@ Locally, `local/server.py` reads `.env` and sends a real e-mail for each test bo
 Firebase console > Authentication > Users > Add user. That account can use `/admin` straight away. To remove someone, disable or delete the user there.
 
 Every account can read and delete bookings, so **Authentication > Settings > User actions > Enable create (sign-up) must stay off**, and no other sign-in method may be turned on. Otherwise strangers could make an account and read student data.
+
+## Booking data
+One booking is three documents saved together: `slots/{date_hour_place}` (public, no personal data), `tempahan/{random id}` (the form, counsellors only) and `semakan/{reference}` (status only, readable by whoever knows the reference). Publish `firestore.rules` and push the site at the same time: the old site does not work with the new rules, or the reverse.
 
 ## Check the rules after publishing
 1. Make a test booking. It should appear in `/admin`.

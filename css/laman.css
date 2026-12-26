@@ -178,6 +178,53 @@ body { font-weight: 600; }
 .kerusi[aria-busy] .choice { opacity: 0.55; }
 @media (min-width: 40em) { .kerusi { grid-template-columns: repeat(4, 1fr); } }
 
-/* Tetapan bacaan berada di kaki laman supaya menu atas ringkas */
-.site-footer .reader__panel { width: 24rem; max-width: 100%; color: var(--c-ink); box-shadow: none; animation: none; }
+/* Kaki laman */
+.site-footer { padding-block: var(--space-7); --focus: var(--c-yellow); }
+.site-footer .container { display: block; }
+.kaki { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.3fr; gap: var(--space-6) var(--space-7); align-items: start; }
+.kaki--panel { grid-template-columns: 1fr 20rem; }
+.kaki__utama { display: grid; gap: var(--space-3); max-width: 24rem; }
+.kaki__jenama { display: flex; align-items: center; gap: var(--space-3); font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+.kaki__jenama img { width: 3.25rem; height: 3.25rem; padding: 0.25rem; border-radius: var(--radius-md); background: var(--c-white); }
+.kaki h2, .kaki legend { margin: 0 0 var(--space-3); color: var(--c-white); font-family: inherit; font-size: 1.0625rem; font-weight: 800; line-height: 1.4; }
+.kaki ul { display: grid; margin: 0; padding: 0; list-style: none; }
+.site-footer nav ul { display: grid; gap: 0; }
+.kaki a, .site-footer nav a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; padding: 0; color: #D9E2F2; font-weight: 600; text-decoration: none; }
+.kaki a b { color: var(--c-white); font-weight: 800; }
+.kaki a .icon { flex: none; color: var(--c-yellow); }
+.kaki a:focus-visible { color: var(--c-white); }
+@media (hover: hover) { .kaki a:hover { color: var(--c-white); text-decoration: underline; text-underline-offset: 0.25em; } }
+/* Tetapan bacaan berada di sini supaya menu atas ringkas */
+.kaki .reader__panel { width: 100%; max-width: 20rem; padding: 0; border: 0; background: none; color: var(--c-white); box-shadow: none; animation: none; }
+.kaki .segmented__options { border: 1px solid #8D9AB5; }
+.kaki .segmented label { min-width: 0; font-weight: 600; }
+.kaki .segmented label + label { border-left: 1px solid #8D9AB5; }
+.kaki .segmented label:has(:checked) { background: var(--c-white); color: var(--c-ink); font-weight: 800; }
+.kaki .switch { font-weight: 600; }
+.kaki .switch input { border-color: #8D9AB5; background: transparent; }
+.kaki .switch input::before { background: var(--c-white); }
+.kaki .switch input:checked { border-color: var(--c-white); background: var(--c-white); }
+.kaki .switch input:checked::before { background: var(--c-ink); }
+@media (hover: hover) { .kaki .segmented label:not(:has(:checked)):hover { background: #35425F; } }
+@media (max-width: 64em) { .kaki { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 40em) {
+  .kaki, .kaki--panel { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .kaki .reader__panel { max-width: none; }
+  .kaki a b { display: block; }
+  .kaki a { line-height: 1.35; }
+  .kaki ul, .site-footer nav ul { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); column-gap: var(--space-4); }
+}
 @media (max-width: 40em) { [data-text="larger"] .logo { flex-basis: 5.5rem; } }
+
+/* Semak tempahan, langkah seterusnya dan baca kuat */
+.semak__mesej { min-height: 1.5em; font-weight: 700; }
+.semak__hasil { display: grid; gap: var(--space-3); max-width: 38rem; }
+.semak__hasil[hidden] { display: none; }
+#rujukan { max-width: 24rem; text-transform: uppercase; }
+#rujukan::placeholder { text-transform: none; }
+.seterusnya ol { display: grid; gap: var(--space-2); margin: var(--space-2) 0 0; padding-left: 1.4em; }
+#dlg { max-height: 90dvh; overflow-y: auto; }
+#ref { overflow-wrap: anywhere; }
+.baca { justify-self: start; align-self: start; }
+.kontak-awas { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--warning-bg); color: var(--warning-text); font-weight: 800; }
+.kontak-awas[hidden] { display: none; }

@@ -12,7 +12,8 @@ Jika tiada jalur hijau, awak bukan di laman ujian. Berhenti dan tutup tab itu.
 
 ## Cuba semua ini
 - [ ] Isi borang langkah demi langkah (tekan **Seterusnya**), semak jawapan, kemudian tekan **Hantar tempahan**. Keluar "Tempahan diterima!"
-- [ ] Pilih hari yang sama. Masa yang ditempah tadi berwarna gelap dan bertanda **Ditempah**, macam kerusi wayang.
+- [ ] Setiap masa boleh ditempah oleh **5 murid**. Selepas 5 tempahan, masa itu berwarna gelap dan bertanda **Ditempah**, macam kerusi wayang.
+- [ ] Salin nombor rujukan, kemudian cuba **Semak tempahan** dan **Batalkan tempahan**.
 - [ ] Tekan **Buka panel kaunselor**. Log masuk guna apa-apa e-mel dan kata laluan.
 - [ ] Tekan **Lihat borang penuh** untuk baca semua jawapan murid. Cuba juga **Cari tempahan** dan **Ringkasan data**.
 - [ ] Tekan **Peti e-mel ujian** di jalur hijau. Ada e-mel untuk tempahan tadi (e-mel sebenar hanya dihantar jika fail `.env` sudah diisi).
