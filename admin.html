@@ -100,10 +100,7 @@ const papar=masuk=>{$('panel').hidden=!masuk;$('keluar').hidden=!masuk;$('segar'
 fb.onAuthStateChanged(auth,async u=>{
   data=[];$('cari').value='';for(const i of ['senarai','angka','borang','borangHubungi'])$(i).replaceChildren();$('borangT').textContent='';$('dlgBorang').close();papar(false);$('masuk').hidden=!!u;
   if(!u)return;
-  try{
-    if(!(await fb.getDoc(fb.doc(db,'kaunselor',u.uid))).exists()){await fb.signOut(auth);msg('Akaun ini belum didaftarkan sebagai kaunselor. UID: '+u.uid);return}
-    msg('');papar(true);await muat();
-  }catch(e){console.error(e);papar(false);msg('Tidak dapat menyemak akaun. Pastikan firestore.rules telah diterbitkan.')}
+  msg('');papar(true);await muat();
 });
 $('masuk').addEventListener('submit',async e=>{e.preventDefault();msg('');
   try{await fb.signInWithEmailAndPassword(auth,$('em').value,$('pw').value)}catch(x){console.error(x);msg('Log masuk gagal. Semak e-mel dan kata laluan.')}

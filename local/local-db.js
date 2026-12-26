@@ -22,11 +22,6 @@ export async function getDocs(q){
     .map(([id,v])=>snap(id,v));
   return {docs};
 }
-export async function getDoc(r){
-  // Dalam mod ujian, sesiapa yang log masuk dianggap kaunselor
-  if(r.nama==='kaunselor')return snap(r.id,{nama:'Kaunselor Ujian'});
-  return snap(r.id,(baca()[r.nama]||{})[r.id]);
-}
 export async function updateDoc(r,perubahan){
   const d=baca();Object.assign(d[r.nama][r.id],perubahan);simpan(d);
 }

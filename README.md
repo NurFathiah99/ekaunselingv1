@@ -53,8 +53,9 @@ Without a verified domain, Resend only delivers to the address that owns the Res
 Locally, `local/server.py` reads `.env` and sends a real e-mail for each test booking; the result is shown in "Peti e-mel ujian" in the green bar. With an empty `.env`, or with `python local/server.py --tanpa-emel`, nothing is sent. This tests the key, sender and recipients, not the Vercel Function itself. Failures on the live site are in the Vercel function logs.
 
 ## Add a counsellor
-1. Firebase console > Authentication > Users > Add user. Copy the User UID.
-2. Firestore > collection `kaunselor` > new document. Document ID = that UID. Add field `nama` (string).
+Firebase console > Authentication > Users > Add user. That account can use `/admin` straight away. To remove someone, disable or delete the user there.
+
+Every account can read and delete bookings, so **Authentication > Settings > User actions > Enable create (sign-up) must stay off**, and no other sign-in method may be turned on. Otherwise strangers could make an account and read student data.
 
 ## Check the rules after publishing
 1. Make a test booking. It should appear in `/admin`.

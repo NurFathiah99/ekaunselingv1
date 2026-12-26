@@ -2,17 +2,14 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Kaunselor = akaun yang UID-nya ada dalam koleksi "kaunselor" (ditambah melalui console sahaja)
+    // Kaunselor = setiap akaun e-mel yang dicipta dalam Firebase console.
+    // AMARAN: "Enable create (sign-up)" di Authentication > Settings > User actions MESTI ditutup.
+    // Jika dibuka, orang luar boleh mencipta akaun dan membaca maklumat murid.
     function isKaunselor() {
       return request.auth != null
-        && exists(/databases/$(database)/documents/kaunselor/$(request.auth.uid));
+        && request.auth.token.firebase.sign_in_provider == 'password';
     }
     function teks(v, max) { return v is string && v.size() <= max; }
-
-    match /kaunselor/{uid} {
-      allow get: if request.auth != null && request.auth.uid == uid;
-      allow list, write: if false;
-    }
 
     // Umum boleh lihat slot yang penuh. Tiada maklumat peribadi di sini.
     match /slots/{id} {
